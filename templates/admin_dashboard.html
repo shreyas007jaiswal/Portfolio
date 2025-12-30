@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Shreyas Jaiswal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p>Manage comments and ratings</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="admin-grid">
+            <div class="admin-section">
+                <h2>Comments Management</h2>
+                {% if comments %}
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for comment in comments %}
+                            <tr>
+                                <td>{{ comment.name }}</td>
+                                <td>{{ comment.email }}</td>
+                                <td class="message-cell">{{ comment.message[:100] }}{% if comment.message|length > 100 %}...{% endif %}</td>
+                                <td>{{ comment.created_at.strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    {% if comment.approved %}
+                                    <span class="status-badge status-approved">Approved</span>
+                                    {% else %}
+                                    <span class="status-badge status-pending">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td class="action-buttons">
+                                    <a href="{{ url_for('approve_comment', id=comment.id) }}" class="btn-icon btn-approve" title="{% if comment.approved %}Unapprove{% else %}Approve{% endif %}">
+                                        <i class="fas fa-{% if comment.approved %}times{% else %}check{% endif %}"></i>
+                                    </a>
+                                    <a href="{{ url_for('delete_comment', id=comment.id) }}" class="btn-icon btn-delete" onclick="return confirm('Are you sure?')" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="empty-message">No comments yet.</p>
+                {% endif %}
+            </div>
+
+            <div class="admin-section">
+                <h2>Ratings Overview</h2>
+                {% if ratings %}
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Category</th>
+                                <th>Rating</th>
+                                <th>Comment</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rating in ratings %}
+                            <tr>
+                                <td>{{ rating.name }}</td>
+                                <td>{{ rating.email }}</td>
+                                <td>{{ rating.category }}</td>
+                                <td>
+                                    <div class="rating-stars">
+                                        {% for i in range(rating.rating) %}
+                                        <i class="fas fa-star"></i>
+                                        {% endfor %}
+                                        {% for i in range(5 - rating.rating) %}
+                                        <i class="far fa-star"></i>
+                                        {% endfor %}
+                                    </div>
+                                </td>
+                                <td class="message-cell">{{ rating.comment[:50] if rating.comment else 'No comment' }}</td>
+                                <td>{{ rating.created_at.strftime('%Y-%m-%d') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="empty-message">No ratings yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

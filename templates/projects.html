@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Projects - Shreyas Jaiswal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>My Projects</h1>
+        <p>Explore my work in data science, analytics, and research</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-buttons">
+            <a href="{{ url_for('projects', category='all') }}" 
+               class="filter-btn {% if selected_category == 'all' %}active{% endif %}">
+                All Projects
+            </a>
+            <a href="{{ url_for('projects', category='Data Science') }}" 
+               class="filter-btn {% if selected_category == 'Data Science' %}active{% endif %}">
+                Data Science
+            </a>
+            <a href="{{ url_for('projects', category='Data Analysis') }}" 
+               class="filter-btn {% if selected_category == 'Data Analysis' %}active{% endif %}">
+                Data Analysis
+            </a>
+            <a href="{{ url_for('projects', category='Research') }}" 
+               class="filter-btn {% if selected_category == 'Research' %}active{% endif %}">
+                Research
+            </a>
+        </div>
+
+        {% if projects %}
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <div class="project-card-header">
+                    <h3>{{ project.title }}</h3>
+                    <span class="project-category">{{ project.category }}</span>
+                </div>
+                <p class="project-description">{{ project.description[:200] }}...</p>
+                <div class="project-meta">
+                    <div class="tech-stack">
+                        <i class="fas fa-tools"></i>
+                        <span>{{ project.tech_stack }}</span>
+                    </div>
+                    <div class="date-range">
+                        <i class="far fa-calendar"></i>
+                        <span>{{ project.start_date }} - {{ project.end_date }}</span>
+                    </div>
+                </div>
+                <a href="{{ url_for('project_detail', id=project.id) }}" class="btn btn-small">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-folder-open"></i>
+            <h3>No projects found</h3>
+            <p>No projects match the selected category.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Skills - Shreyas Jaiswal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Technical Skills</h1>
+        <p>My expertise across various technologies and domains</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% for category, skills in skills_by_category.items() %}
+        <div class="skills-category">
+            <h2 class="category-title">
+                {% if category == 'Languages' %}
+                <i class="fas fa-code"></i>
+                {% elif category == 'Libraries' %}
+                <i class="fas fa-book"></i>
+                {% elif category == 'Tools' %}
+                <i class="fas fa-tools"></i>
+                {% elif category == 'Data Analysis' %}
+                <i class="fas fa-chart-bar"></i>
+                {% else %}
+                <i class="fas fa-star"></i>
+                {% endif %}
+                {{ category }}
+            </h2>
+            <div class="skills-list">
+                {% for skill in skills %}
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">{{ skill.name }}</span>
+                        <span class="skill-percentage">{{ skill.proficiency }}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" 
+                             style="width: {{ skill.proficiency }}%"
+                             data-proficiency="{{ skill.proficiency }}">
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Skill Highlights</h2>
+        <div class="skill-highlights">
+            <div class="highlight-card">
+                <i class="fas fa-python"></i>
+                <h3>Python Development</h3>
+                <p>Expert in Python programming with extensive experience in data analysis libraries like Pandas, NumPy, and Matplotlib. Proficient in building APIs with FastAPI and Flask.</p>
+            </div>
+            <div class="highlight-card">
+                <i class="fas fa-database"></i>
+                <h3>Data Management</h3>
+                <p>Strong SQL skills for database design, querying, and optimization. Experience with PostgreSQL and SQLite for various project requirements.</p>
+            </div>
+            <div class="highlight-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Data Analytics</h3>
+                <p>Skilled in statistical analysis, data cleaning, visualization, and deriving actionable insights from complex datasets using Power BI and Excel.</p>
+            </div>
+            <div class="highlight-card">
+                <i class="fas fa-brain"></i>
+                <h3>Problem Solving</h3>
+                <p>Strong foundation in algorithms and data structures with ability to design efficient solutions for computational problems.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container text-center">
+        <h2 class="section-title">Interested in Working Together?</h2>
+        <p class="section-subtitle">Let's discuss how my skills can help with your project</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-large">Get in Touch</a>
+    </div>
+</section>
+{% endblock %}

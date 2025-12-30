@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}About - Shreyas Jaiswal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About Me</h1>
+        <p>Get to know more about my background, education, and interests</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-intro">
+                <h2>Professional Summary</h2>
+                <p>
+                    Currently studying MSc in Computing at Cardiff University, my undergraduate research 
+                    sparked a deep curiosity for Computing, Data Science, and Data Analytics, which continues 
+                    to shape my academic and professional career. I have a strong foundation in Python, 
+                    Data Structures & Algorithms (DSA), SQL, Power BI, and Excel, enabling me to turn complex 
+                    datasets into clear, actionable insights.
+                </p>
+                <p>
+                    I'm actively seeking opportunities for internships and professional experience in data 
+                    analytics, data science, and related fields where I can apply my technical skills and 
+                    analytical mindset to solve real-world problems.
+                </p>
+            </div>
+
+            <div class="about-details">
+                <div class="detail-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p>Cardiff, Wales, United Kingdom</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>jaiswals4@cardiff.ac.uk</p>
+                    <p>shreyas007jaiswal@gmail.com</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+44 7506946214</p>
+                    <p>+91 9611291057</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            {% for edu in education %}
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3>{{ edu.degree }}</h3>
+                        <span class="timeline-date">{{ edu.start_date }} - {{ edu.end_date }}</span>
+                    </div>
+                    <h4>{{ edu.institution }}</h4>
+                    {% if edu.field %}
+                    <p class="timeline-field">{{ edu.field }}</p>
+                    {% endif %}
+                    {% if edu.grade %}
+                    <p class="timeline-grade"><strong>Grade:</strong> {{ edu.grade }}</p>
+                    {% endif %}
+                    {% if edu.description %}
+                    <p class="timeline-description">{{ edu.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Certifications</h2>
+        <div class="certifications-grid">
+            <div class="cert-category">
+                <h3><i class="fas fa-chart-line"></i> Data Science & Analysis</h3>
+                <ul>
+                    <li>IBM Professional Certificate in Data Science</li>
+                    <li>Data Visualization for Journalism - University of Illinois</li>
+                    <li>Algorithms & Data Structures - UC San Diego</li>
+                    <li>Microsoft Power BI Course</li>
+                    <li>Advanced Microsoft Excel - Kyle Pew</li>
+                </ul>
+            </div>
+            <div class="cert-category">
+                <h3><i class="fas fa-shield-alt"></i> Cybersecurity</h3>
+                <ul>
+                    <li>Cybersecurity Basics - ISC2</li>
+                    <li>Cyber Crime Intervention Officer (CCIO) - ISAC</li>
+                    <li>Basics of Information Security (ICBIS) - ISAC</li>
+                    <li>Penetration Testing (in progress) - ISAC</li>
+                </ul>
+            </div>
+            <div class="cert-category">
+                <h3><i class="fas fa-newspaper"></i> Journalism & Media</h3>
+                <ul>
+                    <li>Truth in Journalism - Dan Rather</li>
+                    <li>News Gathering & Delivery - Michigan State University</li>
+                    <li>Content Writing - Paul Jenkins</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Additional Information</h2>
+        <div class="additional-info">
+            <div class="info-card">
+                <i class="fas fa-basketball-ball"></i>
+                <h3>Sports</h3>
+                <p>National level basketball player in India</p>
+                <p>BUCS Division 2 basketball player in the UK</p>
+                <p>President - Cardiff Medics Basketball Club</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-language"></i>
+                <h3>Languages</h3>
+                <p>English (Fluent)</p>
+                <p>Hindi (Fluent)</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-heart"></i>
+                <h3>Interests</h3>
+                <p>Sports Analytics</p>
+                <p>Investigative Journalism</p>
+                <p>Emerging Technologies</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

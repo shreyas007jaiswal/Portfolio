@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - Shreyas Jaiswal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Get in Touch</h1>
+        <p>I'd love to hear from you! Send me a message.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-form-container">
+    <h2>Send a Message</h2>
+    <form method="POST" action="{{ url_for('contact') }}" class="contact-form">
+        <div class="form-group">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+    </form>
+</div>
+
+            <div class="contact-info-container">
+                <h2>Contact Information</h2>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <p><a href="mailto:jaiswals4@cardiff.ac.uk">jaiswals4@cardiff.ac.uk</a></p>
+                            <p><a href="mailto:shreyas007jaiswal@gmail.com">shreyas007jaiswal@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Phone</h3>
+                            <p>+44 7506946214</p>
+                            <p>+91 9611291057</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Location</h3>
+                            <p>Cardiff, Wales</p>
+                            <p>United Kingdom</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>LinkedIn</h3>
+                            <p><a href="https://linkedin.com/in/shreyas-jaiswal" target="_blank">linkedin.com/in/shreyas-jaiswal</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="availability-card">
+                    <h3>Availability</h3>
+                    <p>I'm currently open to:</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Internships</li>
+                        <li><i class="fas fa-check"></i> Data Analytics Projects</li>
+                        <li><i class="fas fa-check"></i> Research Opportunities</li>
+                        <li><i class="fas fa-check"></i> Collaborative Projects</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Connect on Social Media</h2>
+        <div class="social-connect">
+            <a href="https://linkedin.com/in/shreyas-jaiswal" target="_blank" class="social-card">
+                <i class="fab fa-linkedin"></i>
+                <h3>LinkedIn</h3>
+                <p>Connect professionally</p>
+            </a>
+            <a href="mailto:jaiswals4@cardiff.ac.uk" class="social-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>Send a direct email</p>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} - Shreyas Jaiswal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{{ url_for('index') }}">Home</a>
+            <span>/</span>
+            <a href="{{ url_for('projects') }}">Projects</a>
+            <span>/</span>
+            <span>{{ project.title }}</span>
+        </div>
+        <h1>{{ project.title }}</h1>
+        <div class="project-badges">
+            <span class="badge">{{ project.category }}</span>
+            <span class="badge badge-secondary">{{ project.start_date }} - {{ project.end_date }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="project-detail">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p class="project-full-description">{{ project.description }}</p>
+
+                <h3>Technology Stack</h3>
+                <div class="tech-tags">
+                    {% for tech in project.tech_stack.split(',') %}
+                    <span class="tech-tag">{{ tech.strip() }}</span>
+                    {% endfor %}
+                </div>
+
+                <h3>Project Timeline</h3>
+                <div class="timeline-simple">
+                    <div class="timeline-point">
+                        <strong>Start Date:</strong> {{ project.start_date }}
+                    </div>
+                    <div class="timeline-point">
+                        <strong>End Date:</strong> {{ project.end_date }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-sidebar">
+                <div class="sidebar-card">
+                    <h3>Quick Facts</h3>
+                    <ul class="fact-list">
+                        <li>
+                            <i class="fas fa-tag"></i>
+                            <div>
+                                <strong>Category</strong>
+                                <span>{{ project.category }}</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <strong>Duration</strong>
+                                <span>{{ project.start_date }} - {{ project.end_date }}</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-code"></i>
+                            <div>
+                                <strong>Technologies</strong>
+                                <span>{{ project.tech_stack.split(',') | length }} tools used</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Related Skills</h3>
+                    <div class="related-skills">
+                        {% for tech in project.tech_stack.split(',')[:5] %}
+                        <span class="skill-pill">{{ tech.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-actions">
+            <a href="{{ url_for('projects') }}" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to Projects
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">
+                <i class="fas fa-envelope"></i> Discuss This Project
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

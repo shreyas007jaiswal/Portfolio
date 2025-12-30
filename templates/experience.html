@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Experience - Shreyas Jaiswal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Work Experience</h1>
+        <p>Professional journey and key accomplishments</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="timeline">
+            {% for exp in experiences %}
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3>{{ exp.title }}</h3>
+                        <span class="timeline-date">{{ exp.start_date }} - {{ exp.end_date }}</span>
+                    </div>
+                    <h4>{{ exp.company }}</h4>
+                    {% if exp.location %}
+                    <p class="timeline-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ exp.location }}
+                    </p>
+                    {% endif %}
+                    {% if exp.description %}
+                    <p class="timeline-description">{{ exp.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Key Achievements</h2>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Cybersecurity Expertise</h3>
+                <p>Completed a course on the basics of cyber secutiry and vulnerability assessment by ISAC as a cybersecuirty intern at Digital Quotient.</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Research Excellence</h3>
+                <p>Conducted comprehensive research on Generative AI in creative industries, analyzing datasets and identifying key trends using advanced text analysis tools.</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Market Analysis</h3>
+                <p>Performed detailed market research and competitor analysis for AI-based data privacy tools, contributing to strategic decision-making.</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Leadership</h3>
+                <p>Serving as President of Cardiff Medics Basketball Club, managing operations and fostering team collaboration.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Professional Development</h2>
+        <div class="development-content">
+            <div class="dev-section">
+                <h3>Current Focus</h3>
+                <ul>
+                    <li>Advancing cybersecurity skills through ISAC certifications</li>
+                    <li>Developing full-stack applications with Python, React, and PostgreSQL</li>
+                    <li>Exploring carbon accounting and ESG management systems</li>
+                    <li>Enhancing data analytics capabilities with Power BI and advanced Excel</li>
+                </ul>
+            </div>
+            <div class="dev-section">
+                <h3>Areas of Interest</h3>
+                <ul>
+                    <li>Data Science and Machine Learning</li>
+                    <li>Cybersecurity and Ethical Hacking</li>
+                    <li>Sports Analytics</li>
+                    <li>Sustainable Technology Solutions</li>
+                    <li>Investigative Data Journalism</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container text-center">
+        <h2 class="section-title">Looking for Opportunities</h2>
+        <p class="section-subtitle">
+            I'm actively seeking internships and professional experience in data analytics, 
+            data science, cybersecurity, and related fields.
+        </p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('contact') }}" class="btn btn-primary btn-large">Contact Me</a>
+            <a href="{{ url_for('projects') }}" class="btn btn-outline btn-large">View Projects</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
