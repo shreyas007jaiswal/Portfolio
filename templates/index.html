@@ -1,85 +1,154 @@
+<!--
+    Homepage Template
+    Displays: Hero section, featured projects, skills preview, rating form, and visitor comments
+    Extends base.html for navigation and footer
+-->
 {% extends "base.html" %}
 
 {% block content %}
+
+<!-- ============================================================
+     HERO SECTION
+     Large banner at top with introduction and call-to-action buttons
+     Uses gradient background and centered text
+============================================================ -->
 <section class="hero">
     <div class="container">
         <div class="hero-content">
+            <!-- Main headline with highlighted name -->
             <h1 class="hero-title">Hi, I'm <span class="highlight">Shreyas Jaiswal</span></h1>
+            
+            <!-- Subtitle with role/position -->
             <h2 class="hero-subtitle">MSc Computing Student | Data Science & Analytics Enthusiast</h2>
+            
+            <!-- Brief introduction paragraph -->
             <p class="hero-description">
                 Passionate about transforming complex datasets into actionable insights. 
                 Proficient in Python, SQL, Power BI, and Data Analytics with experience in 
                 research, development, and cybersecurity.
             </p>
+            
+            <!-- Call-to-action buttons -->
             <div class="hero-buttons">
+                <!-- Primary action: View projects -->
                 <a href="{{ url_for('projects') }}" class="btn btn-primary">View My Projects</a>
+                
+                <!-- Secondary action: Contact -->
                 <a href="{{ url_for('contact') }}" class="btn btn-secondary">Get in Touch</a>
             </div>
         </div>
     </div>
 </section>
 
+<!-- ============================================================
+     FEATURED PROJECTS SECTION
+     Shows 3 most recent projects from database
+     Each project is displayed as a card with link to detail page
+============================================================ -->
 <section class="section">
     <div class="container">
+        <!-- Section heading -->
         <h2 class="section-title">Featured Projects</h2>
+        
+        <!-- Grid layout for project cards (responsive: 3 columns -> 1 column on mobile) -->
         <div class="projects-grid">
+            <!-- Loop through projects passed from Flask route -->
             {% for project in projects %}
             <div class="project-card">
+                <!-- Project header: title and category badge -->
                 <div class="project-card-header">
                     <h3>{{ project.title }}</h3>
+                    <!-- Category badge (e.g., "Data Science", "Research") -->
                     <span class="project-category">{{ project.category }}</span>
                 </div>
+                
+                <!-- Truncated description (first 150 characters) -->
                 <p class="project-description">{{ project.description[:150] }}...</p>
+                
+                <!-- Project metadata: technologies and dates -->
                 <div class="project-meta">
+                    <!-- Technologies used -->
                     <span class="tech-stack">{{ project.tech_stack }}</span>
+                    <!-- Date range -->
                     <span class="date-range">{{ project.start_date }} - {{ project.end_date }}</span>
                 </div>
+                
+                <!-- Link to full project details -->
                 <a href="{{ url_for('project_detail', id=project.id) }}" class="btn btn-small">View Details</a>
             </div>
             {% endfor %}
         </div>
+        
+        <!-- Link to view all projects -->
         <div class="text-center">
             <a href="{{ url_for('projects') }}" class="btn btn-outline">View All Projects</a>
         </div>
     </div>
 </section>
 
+<!-- ============================================================
+     KEY SKILLS SECTION
+     Preview of top 6 skills with proficiency bars
+     Light gray background for visual separation
+============================================================ -->
 <section class="section bg-light">
     <div class="container">
         <h2 class="section-title">Key Skills</h2>
+        
+        <!-- Container for skill bars -->
         <div class="skills-preview">
+            <!-- Loop through first 6 skills only ([:6] slices the list) -->
             {% for skill in skills[:6] %}
             <div class="skill-item">
+                <!-- Skill name and percentage -->
                 <div class="skill-header">
                     <span class="skill-name">{{ skill.name }}</span>
                     <span class="skill-percentage">{{ skill.proficiency }}%</span>
                 </div>
+                
+                <!-- Progress bar container (gray background) -->
                 <div class="skill-bar">
+                    <!-- Filled portion (blue) - width set from database value -->
+                    <!-- Inline style sets width dynamically based on proficiency -->
                     <div class="skill-progress" style="width: {{ skill.proficiency }}%"></div>
                 </div>
             </div>
             {% endfor %}
         </div>
+        
+        <!-- Link to full skills page -->
         <div class="text-center">
             <a href="{{ url_for('skills') }}" class="btn btn-outline">View All Skills</a>
         </div>
     </div>
 </section>
 
+<!-- ============================================================
+     RATING FORM SECTION
+     Allows visitors to rate the portfolio
+     Collects: name, email, category, star rating (1-5), and optional comment
+     Form submits to /rate route via POST
+============================================================ -->
 <section class="section">
     <div class="container">
         <h2 class="section-title">Rate My Portfolio</h2>
+        
+        <!-- Rating form - posts to rate() route -->
         <form method="POST" action="{{ url_for('rate') }}" class="rating-form">
+            
+            <!-- Name input (required) -->
             <div class="form-group">
                 <label for="rating_name">Your Name *</label>
                 <input type="text" id="rating_name" name="name" required>
             </div>
             
+            <!-- Email input (required) -->
             <div class="form-group">
                 <label for="rating_email">Your Email *</label>
                 <input type="email" id="rating_email" name="email" required>
             </div>
             
+            <!-- Category dropdown (required) -->
             <div class="form-group">
                 <label for="category">Category *</label>
                 <select name="category" id="category" required>
@@ -91,8 +160,12 @@
                 </select>
             </div>
             
+            <!-- Star rating input (required) -->
             <div class="form-group">
                 <label for="rating">Rating (1-5) *</label>
+                
+                <!-- Star icons - JavaScript makes them clickable -->
+                <!-- data-rating attribute stores the star value (1-5) -->
                 <div class="star-rating" id="starRating">
                     <i class="far fa-star" data-rating="1"></i>
                     <i class="far fa-star" data-rating="2"></i>
@@ -100,40 +173,62 @@
                     <i class="far fa-star" data-rating="4"></i>
                     <i class="far fa-star" data-rating="5"></i>
                 </div>
+                
+                <!-- Hidden input to store selected rating value -->
+                <!-- JavaScript sets this value when user clicks a star -->
                 <input type="hidden" name="rating" id="ratingValue" required>
             </div>
             
+            <!-- Optional comment textarea -->
             <div class="form-group">
                 <label for="comment">Additional Comments (optional)</label>
                 <textarea name="comment" id="comment" rows="3" placeholder="Tell us more about your rating..."></textarea>
             </div>
             
+            <!-- Submit button -->
             <button type="submit" class="btn btn-primary">Submit Rating</button>
         </form>
     </div>
 </section>
 
+<!-- ============================================================
+     VISITOR COMMENTS SECTION
+     Displays approved comments from the database
+     Only shows comments where approved=True
+     Light gray background alternates with white sections
+============================================================ -->
 <section class="section bg-light">
     <div class="container">
         <h2 class="section-title">Visitor Comments</h2>
+        
+        <!-- Check if there are any approved comments -->
         {% if comments %}
-        <div class="comments-list">
-            {% for comment in comments %}
-            <div class="comment-card">
-                <div class="comment-header">
-                    <strong>{{ comment.name }}</strong>
-                    <span class="comment-date">{{ comment.created_at.strftime('%B %d, %Y') }}</span>
+            <!-- Container for comment cards -->
+            <div class="comments-list">
+                <!-- Loop through approved comments -->
+                {% for comment in comments %}
+                <div class="comment-card">
+                    <!-- Comment header: name and date -->
+                    <div class="comment-header">
+                        <strong>{{ comment.name }}</strong>
+                        <!-- Format date as "Month Day, Year" -->
+                        <span class="comment-date">{{ comment.created_at.strftime('%B %d, %Y') }}</span>
+                    </div>
+                    <!-- Comment message -->
+                    <p class="comment-message">{{ comment.message }}</p>
                 </div>
-                <p class="comment-message">{{ comment.message }}</p>
+                {% endfor %}
             </div>
-            {% endfor %}
-        </div>
         {% else %}
-        <p class="text-center">No comments yet. Be the first to leave a comment!</p>
+            <!-- Show message if no approved comments exist yet -->
+            <p class="text-center">No comments yet. Be the first to leave a comment!</p>
         {% endif %}
+        
+        <!-- Link to contact page to leave a comment -->
         <div class="text-center">
             <a href="{{ url_for('contact') }}" class="btn btn-outline">Leave a Comment</a>
         </div>
     </div>
 </section>
+
 {% endblock %}

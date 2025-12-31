@@ -1,30 +1,56 @@
+<!--
+    Login Page Template
+    Admin authentication page with simple form
+    Only admin credentials are accepted (hardcoded in app.py)
+    Extends base.html for navigation and footer
+-->
 {% extends "base.html" %}
 
+<!-- Custom page title -->
 {% block title %}Login - Shreyas Jaiswal{% endblock %}
 
 {% block content %}
+
+<!-- ============================================================
+     AUTHENTICATION SECTION
+     Centered vertically and horizontally
+     min-height ensures form appears in middle of screen
+============================================================ -->
 <section class="auth-section">
     <div class="container">
+        
+        <!-- Centered container with max-width -->
         <div class="auth-container">
+            
+            <!-- White card with shadow for form -->
             <div class="auth-card">
+                
+                <!-- Form title -->
                 <h1>Admin Login</h1>
+                <!-- Subtitle explaining purpose -->
                 <p class="auth-subtitle">Access admin dashboard</p>
                 
+                <!-- Login form - submits to login() route via POST -->
                 <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+                    
+                    <!-- Username input (required) -->
                     <div class="form-group">
                         <label for="username">Username</label>
                         <input type="text" id="username" name="username" required>
                     </div>
                     
+                    <!-- Password input (required, masked) -->
                     <div class="form-group">
                         <label for="password">Password</label>
                         <input type="password" id="password" name="password" required>
                     </div>
                     
+                    <!-- Submit button (full width) -->
                     <button type="submit" class="btn btn-primary btn-full">Login</button>
                 </form>
             </div>
         </div>
     </div>
 </section>
+
 {% endblock %}

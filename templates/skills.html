@@ -1,8 +1,20 @@
+<!--
+    Skills Page Template
+    Displays all technical skills organized by category
+    Each skill has a proficiency bar showing mastery level (0-100%)
+    Extends base.html for navigation and footer
+-->
 {% extends "base.html" %}
 
+<!-- Custom page title -->
 {% block title %}Skills - Shreyas Jaiswal{% endblock %}
 
 {% block content %}
+
+<!-- ============================================================
+     PAGE HEADER
+     Gradient background banner with page title
+============================================================ -->
 <section class="page-header">
     <div class="container">
         <h1>Technical Skills</h1>
@@ -10,11 +22,23 @@
     </div>
 </section>
 
+<!-- ============================================================
+     SKILLS BY CATEGORY SECTION
+     Groups skills into categories (Languages, Tools, etc.)
+     Each category displays skills with animated progress bars
+============================================================ -->
 <section class="section">
     <div class="container">
+        
+        <!-- Loop through each skill category -->
+        <!-- skills_by_category is a dictionary: {category: [skill1, skill2, ...]} -->
         {% for category, skills in skills_by_category.items() %}
+        
         <div class="skills-category">
+            
+            <!-- Category heading with appropriate icon -->
             <h2 class="category-title">
+                <!-- Conditional icons based on category name -->
                 {% if category == 'Languages' %}
                 <i class="fas fa-code"></i>
                 {% elif category == 'Libraries' %}
@@ -24,18 +48,29 @@
                 {% elif category == 'Data Analysis' %}
                 <i class="fas fa-chart-bar"></i>
                 {% else %}
+                <!-- Default icon if category doesn't match above -->
                 <i class="fas fa-star"></i>
                 {% endif %}
                 {{ category }}
             </h2>
+            
+            <!-- Container for skills in this category -->
             <div class="skills-list">
+                <!-- Loop through skills in this category -->
                 {% for skill in skills %}
                 <div class="skill-item">
+                    
+                    <!-- Skill header: name and percentage -->
                     <div class="skill-header">
                         <span class="skill-name">{{ skill.name }}</span>
                         <span class="skill-percentage">{{ skill.proficiency }}%</span>
                     </div>
+                    
+                    <!-- Progress bar container (gray background) -->
                     <div class="skill-bar">
+                        <!-- Filled portion (blue gradient) -->
+                        <!-- Width set inline from database value -->
+                        <!-- data-proficiency used by JavaScript for animation -->
                         <div class="skill-progress" 
                              style="width: {{ skill.proficiency }}%"
                              data-proficiency="{{ skill.proficiency }}">
@@ -49,25 +84,40 @@
     </div>
 </section>
 
+<!-- ============================================================
+     SKILL HIGHLIGHTS SECTION
+     Detailed descriptions of key skill areas
+     Grid layout with icon cards
+============================================================ -->
 <section class="section bg-light">
     <div class="container">
         <h2 class="section-title">Skill Highlights</h2>
+        
+        <!-- Grid of highlight cards (responsive: 2-4 columns) -->
         <div class="skill-highlights">
+            
+            <!-- Python Development card -->
             <div class="highlight-card">
                 <i class="fas fa-python"></i>
                 <h3>Python Development</h3>
                 <p>Expert in Python programming with extensive experience in data analysis libraries like Pandas, NumPy, and Matplotlib. Proficient in building APIs with FastAPI and Flask.</p>
             </div>
+            
+            <!-- Data Management card -->
             <div class="highlight-card">
                 <i class="fas fa-database"></i>
                 <h3>Data Management</h3>
                 <p>Strong SQL skills for database design, querying, and optimization. Experience with PostgreSQL and SQLite for various project requirements.</p>
             </div>
+            
+            <!-- Data Analytics card -->
             <div class="highlight-card">
                 <i class="fas fa-chart-line"></i>
                 <h3>Data Analytics</h3>
                 <p>Skilled in statistical analysis, data cleaning, visualization, and deriving actionable insights from complex datasets using Power BI and Excel.</p>
             </div>
+            
+            <!-- Problem Solving card -->
             <div class="highlight-card">
                 <i class="fas fa-brain"></i>
                 <h3>Problem Solving</h3>
@@ -77,11 +127,17 @@
     </div>
 </section>
 
+<!-- ============================================================
+     CALL TO ACTION SECTION
+     Encourages visitors to get in touch
+============================================================ -->
 <section class="section">
     <div class="container text-center">
         <h2 class="section-title">Interested in Working Together?</h2>
         <p class="section-subtitle">Let's discuss how my skills can help with your project</p>
+        <!-- Large primary button linking to contact page -->
         <a href="{{ url_for('contact') }}" class="btn btn-primary btn-large">Get in Touch</a>
     </div>
 </section>
+
 {% endblock %}

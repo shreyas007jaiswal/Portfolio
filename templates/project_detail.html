@@ -1,10 +1,23 @@
+<!--
+    Project Detail Page Template
+    Displays full information for a single project
+    Includes breadcrumb navigation and sidebar with quick facts
+    Extends base.html for navigation and footer
+-->
 {% extends "base.html" %}
 
+<!-- Dynamic page title based on project name -->
 {% block title %}{{ project.title }} - Shreyas Jaiswal{% endblock %}
 
 {% block content %}
+
+<!-- ============================================================
+     PAGE HEADER WITH BREADCRUMB
+     Shows navigation path and project title with badges
+============================================================ -->
 <section class="page-header">
     <div class="container">
+        <!-- Breadcrumb navigation (Home / Projects / Project Title) -->
         <div class="breadcrumb">
             <a href="{{ url_for('index') }}">Home</a>
             <span>/</span>
@@ -12,43 +25,75 @@
             <span>/</span>
             <span>{{ project.title }}</span>
         </div>
+        
+        <!-- Project title -->
         <h1>{{ project.title }}</h1>
+        
+        <!-- Project badges (category and date range) -->
         <div class="project-badges">
+            <!-- Category badge -->
             <span class="badge">{{ project.category }}</span>
+            <!-- Date range badge -->
             <span class="badge badge-secondary">{{ project.start_date }} - {{ project.end_date }}</span>
         </div>
     </div>
 </section>
 
+<!-- ============================================================
+     PROJECT DETAILS SECTION
+     Two-column layout: main content on left, sidebar on right
+============================================================ -->
 <section class="section">
     <div class="container">
+        <!-- Grid layout: 2fr (main) + 1fr (sidebar) -->
         <div class="project-detail">
+            
+            <!-- ====================================================
+                 MAIN CONTENT (LEFT COLUMN)
+                 Full project description, tech stack, and timeline
+            ==================================================== -->
             <div class="project-info">
+                
+                <!-- Project overview section -->
                 <h2>Project Overview</h2>
+                <!-- Full description (not truncated) -->
                 <p class="project-full-description">{{ project.description }}</p>
 
+                <!-- Technology stack section -->
                 <h3>Technology Stack</h3>
                 <div class="tech-tags">
+                    <!-- Split comma-separated tech stack into individual tags -->
                     {% for tech in project.tech_stack.split(',') %}
-                    <span class="tech-tag">{{ tech.strip() }}</span>
+                        <!-- .strip() removes leading/trailing whitespace -->
+                        <span class="tech-tag">{{ tech.strip() }}</span>
                     {% endfor %}
                 </div>
 
+                <!-- Project timeline section -->
                 <h3>Project Timeline</h3>
                 <div class="timeline-simple">
+                    <!-- Start date -->
                     <div class="timeline-point">
                         <strong>Start Date:</strong> {{ project.start_date }}
                     </div>
+                    <!-- End date -->
                     <div class="timeline-point">
                         <strong>End Date:</strong> {{ project.end_date }}
                     </div>
                 </div>
             </div>
 
+            <!-- ====================================================
+                 SIDEBAR (RIGHT COLUMN)
+                 Quick facts and related skills
+            ==================================================== -->
             <div class="project-sidebar">
+                
+                <!-- Quick facts card -->
                 <div class="sidebar-card">
                     <h3>Quick Facts</h3>
                     <ul class="fact-list">
+                        <!-- Category fact -->
                         <li>
                             <i class="fas fa-tag"></i>
                             <div>
@@ -56,6 +101,8 @@
                                 <span>{{ project.category }}</span>
                             </div>
                         </li>
+                        
+                        <!-- Duration fact -->
                         <li>
                             <i class="fas fa-calendar-alt"></i>
                             <div>
@@ -63,35 +110,48 @@
                                 <span>{{ project.start_date }} - {{ project.end_date }}</span>
                             </div>
                         </li>
+                        
+                        <!-- Technologies count fact -->
                         <li>
                             <i class="fas fa-code"></i>
                             <div>
                                 <strong>Technologies</strong>
+                                <!-- Count how many technologies by splitting and getting length -->
                                 <span>{{ project.tech_stack.split(',') | length }} tools used</span>
                             </div>
                         </li>
                     </ul>
                 </div>
 
+                <!-- Related skills card -->
                 <div class="sidebar-card">
                     <h3>Related Skills</h3>
                     <div class="related-skills">
+                        <!-- Show first 5 technologies as skill pills -->
                         {% for tech in project.tech_stack.split(',')[:5] %}
-                        <span class="skill-pill">{{ tech.strip() }}</span>
+                            <span class="skill-pill">{{ tech.strip() }}</span>
                         {% endfor %}
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- ========================================================
+             ACTION BUTTONS
+             Navigation buttons at bottom of page
+        ======================================================== -->
         <div class="project-actions">
+            <!-- Back to projects list button -->
             <a href="{{ url_for('projects') }}" class="btn btn-outline">
                 <i class="fas fa-arrow-left"></i> Back to Projects
             </a>
+            
+            <!-- Contact about this project button -->
             <a href="{{ url_for('contact') }}" class="btn btn-primary">
                 <i class="fas fa-envelope"></i> Discuss This Project
             </a>
         </div>
     </div>
 </section>
+
 {% endblock %}

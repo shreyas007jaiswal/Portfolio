@@ -19,21 +19,22 @@
                 <span></span>
             </button>
             <ul class="nav-menu" id="navMenu">
-    <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
-    <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
-    <li><a href="{{ url_for('projects') }}" class="{% if request.endpoint == 'projects' or request.endpoint == 'project_detail' %}active{% endif %}">Projects</a></li>
-    <li><a href="{{ url_for('skills') }}" class="{% if request.endpoint == 'skills' %}active{% endif %}">Skills</a></li>
-    <li><a href="{{ url_for('experience') }}" class="{% if request.endpoint == 'experience' %}active{% endif %}">Experience</a></li>
-    <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
-    {% if session.logged_in %}
-        {% if session.is_admin %}
-            <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
-        {% endif %}
-        <li><a href="{{ url_for('logout') }}">Logout</a></li>
-    {% else %}
-        <li><a href="{{ url_for('login') }}">Login</a></li>
-    {% endif %}
-</ul>
+                <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+                <li><a href="{{ url_for('projects') }}" class="{% if request.endpoint == 'projects' or request.endpoint == 'project_detail' %}active{% endif %}">Projects</a></li>
+                <li><a href="{{ url_for('skills') }}" class="{% if request.endpoint == 'skills' %}active{% endif %}">Skills</a></li>
+                <li><a href="{{ url_for('experience') }}" class="{% if request.endpoint == 'experience' %}active{% endif %}">Experience</a></li>
+                <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
+                {% if session.logged_in %}
+                    {% if session.is_admin %}
+                        <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
     </nav>
 
     {% with messages = get_flashed_messages(with_categories=true) %}

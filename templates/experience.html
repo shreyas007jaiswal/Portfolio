@@ -1,8 +1,20 @@
+<!--
+    Experience Page Template
+    Displays work experience in vertical timeline format
+    Includes achievements and professional development sections
+    Extends base.html for navigation and footer
+-->
 {% extends "base.html" %}
 
+<!-- Custom page title -->
 {% block title %}Experience - Shreyas Jaiswal{% endblock %}
 
 {% block content %}
+
+<!-- ============================================================
+     PAGE HEADER
+     Gradient background banner with page title
+============================================================ -->
 <section class="page-header">
     <div class="container">
         <h1>Work Experience</h1>
@@ -10,24 +22,45 @@
     </div>
 </section>
 
+<!-- ============================================================
+     EXPERIENCE TIMELINE SECTION
+     Displays work experience in chronological order
+     Each entry shows as a card on a vertical timeline
+============================================================ -->
 <section class="section">
     <div class="container">
+        
+        <!-- Vertical timeline container (has blue line via CSS ::before) -->
         <div class="timeline">
+            
+            <!-- Loop through experience entries from database -->
             {% for exp in experiences %}
             <div class="timeline-item">
+                
+                <!-- Blue circle marker on timeline -->
                 <div class="timeline-marker"></div>
+                
+                <!-- Content card for this experience -->
                 <div class="timeline-content">
+                    
+                    <!-- Header: job title and date range -->
                     <div class="timeline-header">
                         <h3>{{ exp.title }}</h3>
                         <span class="timeline-date">{{ exp.start_date }} - {{ exp.end_date }}</span>
                     </div>
+                    
+                    <!-- Company name -->
                     <h4>{{ exp.company }}</h4>
+                    
+                    <!-- Location (if available) -->
                     {% if exp.location %}
                     <p class="timeline-location">
                         <i class="fas fa-map-marker-alt"></i>
                         {{ exp.location }}
                     </p>
                     {% endif %}
+                    
+                    <!-- Job description/responsibilities (if available) -->
                     {% if exp.description %}
                     <p class="timeline-description">{{ exp.description }}</p>
                     {% endif %}
@@ -38,17 +71,28 @@
     </div>
 </section>
 
+<!-- ============================================================
+     KEY ACHIEVEMENTS SECTION
+     Highlights major accomplishments
+     Grid of cards with icons
+============================================================ -->
 <section class="section bg-light">
     <div class="container">
         <h2 class="section-title">Key Achievements</h2>
+        
+        <!-- Grid layout for achievement cards (responsive) -->
         <div class="achievements-grid">
+            
+            <!-- Cybersecurity achievement -->
             <div class="achievement-card">
                 <div class="achievement-icon">
                     <i class="fas fa-shield-alt"></i>
                 </div>
                 <h3>Cybersecurity Expertise</h3>
-                <p>Completed a course on the basics of cyber secutiry and vulnerability assessment by ISAC as a cybersecuirty intern at Digital Quotient.</p>
+                <p>Gaining hands-on experience in penetration testing, vulnerability assessment, and ethical hacking through ongoing internship at Digital Quotient.</p>
             </div>
+            
+            <!-- Research achievement -->
             <div class="achievement-card">
                 <div class="achievement-icon">
                     <i class="fas fa-search"></i>
@@ -56,6 +100,8 @@
                 <h3>Research Excellence</h3>
                 <p>Conducted comprehensive research on Generative AI in creative industries, analyzing datasets and identifying key trends using advanced text analysis tools.</p>
             </div>
+            
+            <!-- Market analysis achievement -->
             <div class="achievement-card">
                 <div class="achievement-icon">
                     <i class="fas fa-chart-line"></i>
@@ -63,6 +109,8 @@
                 <h3>Market Analysis</h3>
                 <p>Performed detailed market research and competitor analysis for AI-based data privacy tools, contributing to strategic decision-making.</p>
             </div>
+            
+            <!-- Leadership achievement -->
             <div class="achievement-card">
                 <div class="achievement-icon">
                     <i class="fas fa-users"></i>
@@ -74,10 +122,19 @@
     </div>
 </section>
 
+<!-- ============================================================
+     PROFESSIONAL DEVELOPMENT SECTION
+     Current focus areas and interests
+     Two-column layout
+============================================================ -->
 <section class="section">
     <div class="container">
         <h2 class="section-title">Professional Development</h2>
+        
+        <!-- Grid layout: 2 columns on desktop, 1 on mobile -->
         <div class="development-content">
+            
+            <!-- Current focus column -->
             <div class="dev-section">
                 <h3>Current Focus</h3>
                 <ul>
@@ -87,6 +144,8 @@
                     <li>Enhancing data analytics capabilities with Power BI and advanced Excel</li>
                 </ul>
             </div>
+            
+            <!-- Areas of interest column -->
             <div class="dev-section">
                 <h3>Areas of Interest</h3>
                 <ul>
@@ -101,6 +160,10 @@
     </div>
 </section>
 
+<!-- ============================================================
+     CALL TO ACTION SECTION
+     Invites potential employers/collaborators to connect
+============================================================ -->
 <section class="section bg-light">
     <div class="container text-center">
         <h2 class="section-title">Looking for Opportunities</h2>
@@ -108,10 +171,13 @@
             I'm actively seeking internships and professional experience in data analytics, 
             data science, cybersecurity, and related fields.
         </p>
+        
+        <!-- Action buttons -->
         <div class="cta-buttons">
             <a href="{{ url_for('contact') }}" class="btn btn-primary btn-large">Contact Me</a>
             <a href="{{ url_for('projects') }}" class="btn btn-outline btn-large">View Projects</a>
         </div>
     </div>
 </section>
+
 {% endblock %}

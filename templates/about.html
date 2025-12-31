@@ -1,8 +1,19 @@
+<!--
+    About Page Template
+    Displays personal information, education timeline, certifications, and interests
+    Extends base.html for navigation and footer
+-->
 {% extends "base.html" %}
 
+<!-- Custom page title -->
 {% block title %}About - Shreyas Jaiswal{% endblock %}
 
 {% block content %}
+
+<!-- ============================================================
+     PAGE HEADER
+     Gradient background banner with page title and description
+============================================================ -->
 <section class="page-header">
     <div class="container">
         <h1>About Me</h1>
@@ -10,9 +21,14 @@
     </div>
 </section>
 
+<!-- ============================================================
+     PROFESSIONAL SUMMARY SECTION
+     Introduction and contact information cards
+============================================================ -->
 <section class="section">
     <div class="container">
         <div class="about-content">
+            <!-- Introduction text -->
             <div class="about-intro">
                 <h2>Professional Summary</h2>
                 <p>
@@ -29,18 +45,24 @@
                 </p>
             </div>
 
+            <!-- Contact information cards (3 columns) -->
             <div class="about-details">
+                <!-- Location card -->
                 <div class="detail-card">
                     <i class="fas fa-map-marker-alt"></i>
                     <h3>Location</h3>
                     <p>Cardiff, Wales, United Kingdom</p>
                 </div>
+                
+                <!-- Email card -->
                 <div class="detail-card">
                     <i class="fas fa-envelope"></i>
                     <h3>Email</h3>
                     <p>jaiswals4@cardiff.ac.uk</p>
                     <p>shreyas007jaiswal@gmail.com</p>
                 </div>
+                
+                <!-- Phone card -->
                 <div class="detail-card">
                     <i class="fas fa-phone"></i>
                     <h3>Phone</h3>
@@ -52,25 +74,45 @@
     </div>
 </section>
 
+<!-- ============================================================
+     EDUCATION TIMELINE SECTION
+     Displays education history in vertical timeline format
+     Data comes from Education database model
+============================================================ -->
 <section class="section bg-light">
     <div class="container">
         <h2 class="section-title">Education</h2>
+        
+        <!-- Vertical timeline container -->
         <div class="timeline">
+            <!-- Loop through education entries from database -->
             {% for edu in education %}
             <div class="timeline-item">
+                <!-- Circle marker on timeline -->
                 <div class="timeline-marker"></div>
+                
+                <!-- Content card for this education entry -->
                 <div class="timeline-content">
+                    <!-- Header: degree and dates -->
                     <div class="timeline-header">
                         <h3>{{ edu.degree }}</h3>
                         <span class="timeline-date">{{ edu.start_date }} - {{ edu.end_date }}</span>
                     </div>
+                    
+                    <!-- Institution name -->
                     <h4>{{ edu.institution }}</h4>
+                    
+                    <!-- Field of study (if available) -->
                     {% if edu.field %}
                     <p class="timeline-field">{{ edu.field }}</p>
                     {% endif %}
+                    
+                    <!-- Grade/classification (if available) -->
                     {% if edu.grade %}
                     <p class="timeline-grade"><strong>Grade:</strong> {{ edu.grade }}</p>
                     {% endif %}
+                    
+                    <!-- Additional description (if available) -->
                     {% if edu.description %}
                     <p class="timeline-description">{{ edu.description }}</p>
                     {% endif %}
@@ -81,10 +123,19 @@
     </div>
 </section>
 
+<!-- ============================================================
+     CERTIFICATIONS SECTION
+     Displays professional certifications organized by category
+     Static content (not from database)
+============================================================ -->
 <section class="section">
     <div class="container">
         <h2 class="section-title">Certifications</h2>
+        
+        <!-- Grid layout for certification categories (responsive) -->
         <div class="certifications-grid">
+            
+            <!-- Data Science & Analysis certifications -->
             <div class="cert-category">
                 <h3><i class="fas fa-chart-line"></i> Data Science & Analysis</h3>
                 <ul>
@@ -95,6 +146,8 @@
                     <li>Advanced Microsoft Excel - Kyle Pew</li>
                 </ul>
             </div>
+            
+            <!-- Cybersecurity certifications -->
             <div class="cert-category">
                 <h3><i class="fas fa-shield-alt"></i> Cybersecurity</h3>
                 <ul>
@@ -104,6 +157,8 @@
                     <li>Penetration Testing (in progress) - ISAC</li>
                 </ul>
             </div>
+            
+            <!-- Journalism & Media certifications -->
             <div class="cert-category">
                 <h3><i class="fas fa-newspaper"></i> Journalism & Media</h3>
                 <ul>
@@ -116,10 +171,19 @@
     </div>
 </section>
 
+<!-- ============================================================
+     ADDITIONAL INFORMATION SECTION
+     Displays personal interests, languages, and activities
+     Light gray background
+============================================================ -->
 <section class="section bg-light">
     <div class="container">
         <h2 class="section-title">Additional Information</h2>
+        
+        <!-- Grid of info cards (responsive) -->
         <div class="additional-info">
+            
+            <!-- Sports card -->
             <div class="info-card">
                 <i class="fas fa-basketball-ball"></i>
                 <h3>Sports</h3>
@@ -127,12 +191,16 @@
                 <p>BUCS Division 2 basketball player in the UK</p>
                 <p>President - Cardiff Medics Basketball Club</p>
             </div>
+            
+            <!-- Languages card -->
             <div class="info-card">
                 <i class="fas fa-language"></i>
                 <h3>Languages</h3>
                 <p>English (Fluent)</p>
                 <p>Hindi (Fluent)</p>
             </div>
+            
+            <!-- Interests card -->
             <div class="info-card">
                 <i class="fas fa-heart"></i>
                 <h3>Interests</h3>
@@ -143,4 +211,5 @@
         </div>
     </div>
 </section>
+
 {% endblock %}

@@ -1,1303 +1,1600 @@
-/* Root Variables */
+/*
+========================================================================
+PORTFOLIO WEBSITE STYLESHEET
+CMT120 - Fundamentals of Programming - Coursework 2
+Contains all styles for the dynamic portfolio website
+Uses CSS custom properties (variables) for easy customization
+========================================================================
+*/
+
+/* ====================================================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   Define color scheme and reusable values
+   Can be changed in one place to update entire site
+   Access with var(--variable-name)
+==================================================================== */
 :root {
-    --primary-color: #2563eb;
-    --secondary-color: #1e40af;
-    --accent-color: #3b82f6;
-    --text-dark: #1f2937;
-    --text-light: #6b7280;
-    --bg-light: #f9fafb;
-    --bg-white: #ffffff;
-    --border-color: #e5e7eb;
-    --success-color: #10b981;
-    --error-color: #ef4444;
-    --warning-color: #f59e0b;
+    /* Primary color scheme (blues) */
+    --primary-color: #2563eb;      /* Main blue - buttons, links, accents */
+    --secondary-color: #1e40af;    /* Darker blue - hover states, gradients */
+    --accent-color: #3b82f6;       /* Lighter blue - highlights, skill bars */
+    
+    /* Text colors */
+    --text-dark: #1f2937;          /* Main text color (dark gray/black) */
+    --text-light: #6b7280;         /* Secondary text (medium gray) */
+    
+    /* Background colors */
+    --bg-light: #f9fafb;           /* Light gray for alternating sections */
+    --bg-white: #ffffff;           /* Pure white */
+    
+    /* Utility colors */
+    --border-color: #e5e7eb;       /* Borders and dividers (light gray) */
+    --success-color: #10b981;      /* Green for success messages */
+    --error-color: #ef4444;        /* Red for error messages */
+    --warning-color: #f59e0b;      /* Orange for warnings */
 }
 
-/* Global Styles */
+/* ====================================================================
+   GLOBAL RESET AND BASE STYLES
+   Removes default browser spacing and sets consistent box-sizing
+==================================================================== */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin: 0;                     /* Remove default margins */
+    padding: 0;                    /* Remove default padding */
+    box-sizing: border-box;        /* Include padding/border in element width */
 }
 
+/* Body - Base font and color settings for entire page */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: var(--text-dark);
-    background-color: var(--bg-white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  /* Font stack (fallbacks) */
+    line-height: 1.6;              /* Comfortable reading line height */
+    color: var(--text-dark);       /* Default text color (dark gray) */
+    background-color: var(--bg-white);  /* White background */
 }
 
+/* ====================================================================
+   CONTAINER - Centers content and sets maximum width
+   Used throughout site to keep content readable on large screens
+==================================================================== */
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+    max-width: 1200px;             /* Max width prevents text lines from being too long */
+    margin: 0 auto;                /* Centers horizontally (auto left/right margins) */
+    padding: 0 20px;               /* Breathing room on left/right sides */
 }
 
-/* Navigation */
+/* ====================================================================
+   NAVIGATION BAR
+   Sticky header that stays at top when scrolling
+   Responsive: collapses to hamburger menu on mobile
+==================================================================== */
 .navbar {
-    background-color: var(--bg-white);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    background-color: var(--bg-white);   /* White background */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);  /* Subtle shadow for depth */
+    position: sticky;              /* Stays at top when scrolling */
+    top: 0;                        /* Stick to very top of viewport */
+    z-index: 1000;                 /* Appear above other content */
 }
 
+/* Navigation container - uses flexbox for layout */
 .navbar .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 20px;
+    display: flex;                 /* Flexbox for horizontal layout */
+    justify-content: space-between; /* Logo on left, menu on right */
+    align-items: center;           /* Vertically center items */
+    padding: 1rem 20px;            /* Vertical and horizontal padding */
 }
 
+/* Site logo/brand (left side of navbar) */
 .nav-brand a {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    text-decoration: none;
+    font-size: 1.5rem;             /* Larger than body text */
+    font-weight: bold;             /* Bold for emphasis */
+    color: var(--primary-color);   /* Blue color */
+    text-decoration: none;         /* Remove underline */
 }
 
+/* Mobile menu toggle button (hamburger icon) */
 .nav-toggle {
-    display: none;
-    flex-direction: column;
-    background: none;
-    border: none;
-    cursor: pointer;
+    display: none;                 /* Hidden on desktop (shown in mobile media query) */
+    flex-direction: column;        /* Stack hamburger lines vertically */
+    background: none;              /* No background color */
+    border: none;                  /* No border */
+    cursor: pointer;               /* Show hand cursor on hover */
 }
 
+/* Hamburger icon lines (three horizontal bars) */
 .nav-toggle span {
-    width: 25px;
-    height: 3px;
-    background-color: var(--text-dark);
-    margin: 3px 0;
-    transition: 0.3s;
+    width: 25px;                   /* Line width */
+    height: 3px;                   /* Line thickness */
+    background-color: var(--text-dark);  /* Dark gray color */
+    margin: 3px 0;                 /* Vertical spacing between lines */
+    transition: 0.3s;              /* Smooth animation for transformations */
 }
 
+/* Navigation menu - horizontal list of links */
 .nav-menu {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
+    display: flex;                 /* Flexbox for horizontal layout */
+    list-style: none;              /* Remove bullet points */
+    gap: 2rem;                     /* Space between menu items (32px) */
 }
 
+/* Navigation links */
 .nav-menu a {
-    text-decoration: none;
-    color: var(--text-dark);
-    font-weight: 500;
-    transition: color 0.3s;
+    text-decoration: none;         /* Remove underline */
+    color: var(--text-dark);       /* Dark gray text */
+    font-weight: 500;              /* Medium weight (semi-bold) */
+    transition: color 0.3s;        /* Smooth color change on hover */
 }
 
+/* Hover and active states for navigation links */
 .nav-menu a:hover,
 .nav-menu a.active {
-    color: var(--primary-color);
+    color: var(--primary-color);   /* Turn blue when hovering or on active page */
 }
 
-/* Flash Messages */
+/* ====================================================================
+   FLASH MESSAGES
+   Notification messages that appear in top-right corner
+   Auto-dismiss after 5 seconds (handled by JavaScript)
+==================================================================== */
 .flash-messages {
-    position: fixed;
-    top: 80px;
-    right: 20px;
-    z-index: 2000;
-    max-width: 400px;
+    position: fixed;               /* Fixed position on screen (doesn't scroll) */
+    top: 80px;                     /* Below navbar (navbar is ~70px tall) */
+    right: 20px;                   /* 20px from right edge of screen */
+    z-index: 2000;                 /* Above navbar (navbar is z-index 1000) */
+    max-width: 400px;              /* Don't get too wide on large screens */
 }
 
+/* Individual alert message box */
 .alert {
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    animation: slideIn 0.3s ease-out;
+    padding: 1rem;                 /* Internal spacing (16px all sides) */
+    margin-bottom: 1rem;           /* Space between multiple alerts */
+    border-radius: 8px;            /* Rounded corners */
+    display: flex;                 /* Flexbox for layout */
+    justify-content: space-between; /* Message on left, close button on right */
+    align-items: center;           /* Vertically center items */
+    animation: slideIn 0.3s ease-out;  /* Slide in from right animation */
 }
 
+/* Success alert (green) - for successful actions */
 .alert-success {
-    background-color: #d1fae5;
-    color: var(--success-color);
-    border-left: 4px solid var(--success-color);
+    background-color: #d1fae5;     /* Light green background */
+    color: var(--success-color);   /* Dark green text */
+    border-left: 4px solid var(--success-color);  /* Thick green left border */
 }
 
+/* Error alert (red) - for errors and validation failures */
 .alert-error {
-    background-color: #fee2e2;
-    color: var(--error-color);
-    border-left: 4px solid var(--error-color);
+    background-color: #fee2e2;     /* Light red background */
+    color: var(--error-color);     /* Dark red text */
+    border-left: 4px solid var(--error-color);  /* Thick red left border */
 }
 
+/* Close button (X) for dismissing alerts */
 .close-alert {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: inherit;
+    background: none;              /* No background */
+    border: none;                  /* No border */
+    font-size: 1.5rem;             /* Larger X symbol */
+    cursor: pointer;               /* Show hand cursor */
+    color: inherit;                /* Match alert text color */
 }
 
+/* Keyframe animation for alert slide-in effect */
 @keyframes slideIn {
     from {
-        transform: translateX(100%);
-        opacity: 0;
+        transform: translateX(100%); /* Start position: off-screen to right */
+        opacity: 0;                  /* Start invisible */
     }
     to {
-        transform: translateX(0);
-        opacity: 1;
+        transform: translateX(0);    /* End position: normal position */
+        opacity: 1;                  /* End fully visible */
     }
 }
 
-/* Hero Section */
+/* ====================================================================
+   HERO SECTION
+   Large banner at top of homepage with gradient background
+   Contains main headline, subtitle, and call-to-action buttons
+==================================================================== */
 .hero {
+    /* Gradient from primary blue (top-left) to secondary blue (bottom-right) */
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
-    padding: 4rem 0;
-    text-align: center;
+    color: white;                  /* White text on blue background */
+    padding: 4rem 0;               /* Top and bottom padding (64px) */
+    text-align: center;            /* Center all text horizontally */
 }
 
+/* Hero main heading (h1) */
 .hero-title {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+    font-size: 3rem;               /* Large text (48px) */
+    margin-bottom: 1rem;           /* Space below heading (16px) */
 }
 
+/* Hero subtitle (h2) */
 .hero-subtitle {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    opacity: 0.9;
+    font-size: 1.5rem;             /* Medium-large text (24px) */
+    margin-bottom: 1rem;           /* Space below subtitle */
+    opacity: 0.9;                  /* Slightly transparent for visual hierarchy */
 }
 
+/* Hero description paragraph */
 .hero-description {
-    font-size: 1.1rem;
-    max-width: 800px;
-    margin: 0 auto 2rem;
-    opacity: 0.85;
+    font-size: 1.1rem;             /* Slightly larger than body text */
+    max-width: 800px;              /* Limit width for better readability */
+    margin: 0 auto 2rem;           /* Center horizontally, add bottom margin */
+    opacity: 0.85;                 /* More transparent than subtitle */
 }
 
+/* Highlighted text (yellow accent on name) */
 .highlight {
-    color: #fbbf24;
+    color: #fbbf24;                /* Yellow/gold color for emphasis */
 }
 
+/* Container for hero call-to-action buttons */
 .hero-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: flex;                 /* Flexbox layout */
+    gap: 1rem;                     /* Space between buttons (16px) */
+    justify-content: center;       /* Center buttons horizontally */
+    flex-wrap: wrap;               /* Wrap to next line on small screens */
 }
 
-/* Buttons */
+/* ====================================================================
+   BUTTONS
+   Reusable button styles with variants (primary, secondary, outline)
+   Combine classes for different effects (e.g., btn btn-primary btn-large)
+==================================================================== */
+
+/* Base button styles - applied to all buttons */
 .btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s;
-    display: inline-block;
-    border: none;
-    cursor: pointer;
+    padding: 0.75rem 1.5rem;       /* Internal spacing (12px top/bottom, 24px left/right) */
+    border-radius: 8px;            /* Rounded corners */
+    text-decoration: none;         /* No underline (for link buttons) */
+    font-weight: 600;              /* Semi-bold text */
+    transition: all 0.3s;          /* Smooth transitions for hover effects */
+    display: inline-block;         /* Allows padding/margin on inline elements */
+    border: none;                  /* No border by default */
+    cursor: pointer;               /* Show hand cursor on hover */
 }
 
+/* Primary button (blue background, white text) */
 .btn-primary {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--primary-color);  /* Blue background */
+    color: white;                  /* White text */
 }
 
+/* Primary button hover effect */
 .btn-primary:hover {
-    background-color: var(--secondary-color);
-    transform: translateY(-2px);
+    background-color: var(--secondary-color);  /* Darker blue on hover */
+    transform: translateY(-2px);   /* Lift up slightly (2px) */
 }
 
+/* Secondary button (white background, blue text) */
 .btn-secondary {
-    background-color: white;
-    color: var(--primary-color);
+    background-color: white;       /* White background */
+    color: var(--primary-color);   /* Blue text */
 }
 
+/* Secondary button hover effect */
 .btn-secondary:hover {
-    background-color: var(--bg-light);
+    background-color: var(--bg-light);  /* Light gray on hover */
 }
 
+/* Outline button (transparent with blue border) */
 .btn-outline {
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
+    background-color: transparent; /* No background */
+    color: var(--primary-color);   /* Blue text */
+    border: 2px solid var(--primary-color);  /* Blue border */
 }
 
+/* Outline button hover effect */
 .btn-outline:hover {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--primary-color);  /* Fill with blue on hover */
+    color: white;                  /* Change text to white */
 }
 
+/* Small button size variant */
 .btn-small {
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.5rem 1rem;          /* Less padding than default */
+    font-size: 0.9rem;             /* Smaller text */
 }
 
+/* Large button size variant */
 .btn-large {
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
+    padding: 1rem 2rem;            /* More padding than default */
+    font-size: 1.1rem;             /* Larger text */
 }
 
+/* Full-width button variant */
 .btn-full {
-    width: 100%;
+    width: 100%;                   /* Stretch to fill container width */
 }
 
-/* Sections */
+/* ====================================================================
+   SECTIONS
+   Standard section spacing and background variants
+==================================================================== */
+
+/* Base section spacing (used for all major page sections) */
 .section {
-    padding: 4rem 0;
+    padding: 4rem 0;               /* Vertical padding (64px top and bottom) */
 }
 
+/* Light gray background variant (for alternating sections) */
 .bg-light {
-    background-color: var(--bg-light);
+    background-color: var(--bg-light);  /* Light gray background */
 }
 
+/* Section title (centered large heading) */
 .section-title {
-    font-size: 2.5rem;
-    text-align: center;
-    margin-bottom: 3rem;
-    color: var(--text-dark);
+    font-size: 2.5rem;             /* Large text (40px) */
+    text-align: center;            /* Center horizontally */
+    margin-bottom: 3rem;           /* Space below title (48px) */
+    color: var(--text-dark);       /* Dark gray text */
 }
 
+/* Section subtitle (descriptive text under title) */
 .section-subtitle {
-    text-align: center;
-    font-size: 1.2rem;
-    color: var(--text-light);
-    margin-bottom: 2rem;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
+    text-align: center;            /* Center horizontally */
+    font-size: 1.2rem;             /* Slightly larger than body */
+    color: var(--text-light);      /* Medium gray (less emphasis than title) */
+    margin-bottom: 2rem;           /* Space below subtitle */
+    max-width: 700px;              /* Limit width for readability */
+    margin-left: auto;             /* Center with auto margins */
+    margin-right: auto;            /* Center with auto margins */
 }
 
+/* Text centering utility class */
 .text-center {
-    text-align: center;
+    text-align: center;            /* Center text horizontally */
 }
 
-/* Page Header */
+/* ====================================================================
+   PAGE HEADER
+   Gradient banner at top of content pages (About, Projects, etc.)
+==================================================================== */
 .page-header {
+    /* Same gradient as hero section */
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
-    padding: 3rem 0;
-    text-align: center;
+    color: white;                  /* White text on blue */
+    padding: 3rem 0;               /* Vertical padding (48px top/bottom) */
+    text-align: center;            /* Center all text */
 }
 
+/* Page header main heading (h1) */
 .page-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+    font-size: 2.5rem;             /* Large text */
+    margin-bottom: 0.5rem;         /* Small space below */
 }
 
+/* Page header description paragraph */
 .page-header p {
-    font-size: 1.1rem;
-    opacity: 0.9;
+    font-size: 1.1rem;             /* Slightly larger than body */
+    opacity: 0.9;                  /* Slightly transparent */
 }
 
-/* Projects Grid */
+/* ====================================================================
+   PROJECT CARDS AND GRID
+   Grid layout for project listings with responsive cards
+==================================================================== */
+
+/* Projects grid - responsive auto-fill columns */
 .projects-grid {
-    display: grid;
+    display: grid;                 /* CSS Grid layout */
+    /* Auto-fill creates as many columns as fit, min 350px, max equal fractions */
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
+    gap: 2rem;                     /* Space between cards (32px) */
+    margin-bottom: 2rem;           /* Space below entire grid */
 }
 
+/* Individual project card */
 .project-card {
-    background: white;
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;             /* White background */
+    border-radius: 12px;           /* Rounded corners */
+    padding: 2rem;                 /* Internal spacing (32px all sides) */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow for depth (subtle) */
+    transition: transform 0.3s, box-shadow 0.3s;  /* Smooth hover animation */
 }
 
+/* Project card hover effect (lifts and deepens shadow) */
 .project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    transform: translateY(-5px);   /* Lift up 5px */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);  /* Deeper shadow */
 }
 
+/* Project card header (contains title and category badge) */
 .project-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 1rem;
+    display: flex;                 /* Flexbox layout */
+    justify-content: space-between; /* Title on left, badge on right */
+    align-items: flex-start;       /* Align to top (for multi-line titles) */
+    margin-bottom: 1rem;           /* Space below header */
 }
 
+/* Project card title (h3) */
 .project-card-header h3 {
-    font-size: 1.3rem;
-    color: var(--text-dark);
-    flex: 1;
+    font-size: 1.3rem;             /* Medium-large text */
+    color: var(--text-dark);       /* Dark gray */
+    flex: 1;                       /* Take up available space */
 }
 
+/* Project category badge (colored pill) */
 .project-category {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    white-space: nowrap;
+    background-color: var(--primary-color);  /* Blue background */
+    color: white;                  /* White text */
+    padding: 0.25rem 0.75rem;      /* Compact padding */
+    border-radius: 20px;           /* Pill shape (very rounded) */
+    font-size: 0.8rem;             /* Smaller text */
+    white-space: nowrap;           /* Don't wrap to next line */
 }
 
+/* Project description text */
 .project-description {
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
+    color: var(--text-light);      /* Medium gray (less emphasis) */
+    margin-bottom: 1.5rem;         /* Space below description */
+    line-height: 1.6;              /* Comfortable reading line height */
 }
 
+/* Project metadata container (tech stack and dates) */
 .project-meta {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.5rem;         /* Space below metadata */
 }
 
+/* Tech stack and date range text */
 .tech-stack,
 .date-range {
-    display: block;
-    font-size: 0.9rem;
-    color: var(--text-light);
-    margin-bottom: 0.5rem;
+    display: block;                /* Each on its own line */
+    font-size: 0.9rem;             /* Slightly smaller than body */
+    color: var(--text-light);      /* Medium gray */
+    margin-bottom: 0.5rem;         /* Space between items */
 }
 
+/* Icons in project metadata */
 .tech-stack i,
 .date-range i {
-    margin-right: 0.5rem;
-    color: var(--primary-color);
+    margin-right: 0.5rem;          /* Space after icon */
+    color: var(--primary-color);   /* Blue icon */
 }
 
-/* Skills */
+/* ====================================================================
+   SKILLS DISPLAY
+   Progress bars showing proficiency levels (0-100%)
+==================================================================== */
+
+/* Skills container (used on homepage and skills page) */
 .skills-preview,
 .skills-list {
-    display: grid;
-    gap: 1.5rem;
+    display: grid;                 /* Grid layout */
+    gap: 1.5rem;                   /* Space between skill items */
 }
 
+/* Individual skill item container */
 .skill-item {
-    background: white;
-    padding: 1rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    background: white;             /* White background */
+    padding: 1rem;                 /* Internal spacing */
+    border-radius: 8px;            /* Rounded corners */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);  /* Very subtle shadow */
 }
 
+/* Skill header (name and percentage on same line) */
 .skill-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
+    display: flex;                 /* Flexbox layout */
+    justify-content: space-between; /* Name on left, percentage on right */
+    margin-bottom: 0.5rem;         /* Space below header */
 }
 
+/* Skill name */
 .skill-name {
-    font-weight: 600;
-    color: var(--text-dark);
+    font-weight: 600;              /* Semi-bold */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Skill proficiency percentage */
 .skill-percentage {
-    color: var(--primary-color);
-    font-weight: 600;
+    color: var(--primary-color);   /* Blue text */
+    font-weight: 600;              /* Semi-bold */
 }
 
+/* Skill progress bar background (gray bar) */
 .skill-bar {
-    height: 8px;
-    background-color: var(--bg-light);
-    border-radius: 4px;
-    overflow: hidden;
+    height: 8px;                   /* Bar height */
+    background-color: var(--bg-light);  /* Light gray background */
+    border-radius: 4px;            /* Slightly rounded */
+    overflow: hidden;              /* Hide overflow (for smooth animation) */
 }
 
+/* Skill progress (filled portion - blue gradient) */
 .skill-progress {
-    height: 100%;
+    height: 100%;                  /* Fill bar height */
+    /* Blue gradient from primary to accent color */
     background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-    transition: width 1s ease-out;
+    transition: width 1s ease-out; /* Animate width changes smoothly */
+    /* Width is set inline from database value */
 }
 
+/* Skills category container (skills page only) */
 .skills-category {
-    margin-bottom: 3rem;
+    margin-bottom: 3rem;           /* Space below each category section */
 }
 
+/* Category title with icon */
 .category-title {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    color: var(--text-dark);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: 1.8rem;             /* Large text */
+    margin-bottom: 1.5rem;         /* Space below title */
+    color: var(--text-dark);       /* Dark gray */
+    display: flex;                 /* Flexbox for icon alignment */
+    align-items: center;           /* Vertically center icon and text */
+    gap: 0.5rem;                   /* Space between icon and text */
 }
 
+/* Icon in category title */
 .category-title i {
-    color: var(--primary-color);
+    color: var(--primary-color);   /* Blue icon */
 }
 
-/* Timeline */
+/* ====================================================================
+   TIMELINE
+   Vertical timeline for education and experience pages
+==================================================================== */
+
+/* Timeline container */
 .timeline {
-    position: relative;
-    max-width: 900px;
-    margin: 0 auto;
+    position: relative;            /* For absolute positioning of line */
+    max-width: 900px;              /* Limit width for readability */
+    margin: 0 auto;                /* Center horizontally */
 }
 
+/* Timeline vertical line (created with CSS pseudo-element) */
 .timeline::before {
-    content: '';
-    position: absolute;
-    left: 20px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background-color: var(--primary-color);
+    content: '';                   /* Required for pseudo-element */
+    position: absolute;            /* Absolute positioning */
+    left: 20px;                    /* Position from left edge */
+    top: 0;                        /* Start at top */
+    bottom: 0;                     /* Extend to bottom */
+    width: 2px;                    /* Line thickness */
+    background-color: var(--primary-color);  /* Blue line */
 }
 
+/* Individual timeline entry */
 .timeline-item {
-    position: relative;
-    margin-bottom: 3rem;
-    padding-left: 60px;
+    position: relative;            /* For absolute positioning of marker */
+    margin-bottom: 3rem;           /* Space between entries */
+    padding-left: 60px;            /* Indent content from timeline line */
 }
 
+/* Timeline marker (circle on the line) */
 .timeline-marker {
-    position: absolute;
-    left: 10px;
-    top: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background-color: var(--primary-color);
-    border: 4px solid white;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    position: absolute;            /* Absolute positioning */
+    left: 10px;                    /* Center on timeline line (20px line position - 10px = centered) */
+    top: 0;                        /* Align to top of entry */
+    width: 20px;                   /* Circle width */
+    height: 20px;                  /* Circle height */
+    border-radius: 50%;            /* Make circular (50% creates perfect circle) */
+    background-color: var(--primary-color);  /* Blue fill */
+    border: 4px solid white;       /* White border around circle */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);  /* Shadow for depth */
 }
 
+/* Timeline content card */
 .timeline-content {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: white;             /* White background */
+    padding: 1.5rem;               /* Internal spacing */
+    border-radius: 8px;            /* Rounded corners */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);  /* Shadow for depth */
 }
 
+/* Timeline header (title and date on same line) */
 .timeline-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 0.5rem;
+    display: flex;                 /* Flexbox layout */
+    justify-content: space-between; /* Title on left, date on right */
+    align-items: flex-start;       /* Align to top */
+    margin-bottom: 0.5rem;         /* Space below header */
 }
 
+/* Timeline entry title (job title, degree name) */
 .timeline-header h3 {
-    font-size: 1.3rem;
-    color: var(--text-dark);
+    font-size: 1.3rem;             /* Medium-large text */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Timeline date (date range) */
 .timeline-date {
-    color: var(--primary-color);
-    font-weight: 600;
-    font-size: 0.9rem;
-    white-space: nowrap;
+    color: var(--primary-color);   /* Blue text */
+    font-weight: 600;              /* Semi-bold */
+    font-size: 0.9rem;             /* Slightly smaller */
+    white-space: nowrap;           /* Don't wrap to next line */
 }
 
+/* Timeline entry subtitle (company name, institution) */
 .timeline-content h4 {
-    color: var(--text-light);
-    margin-bottom: 0.5rem;
+    color: var(--text-light);      /* Medium gray */
+    margin-bottom: 0.5rem;         /* Space below */
 }
 
+/* Timeline metadata (location, field of study, grade) */
 .timeline-location,
 .timeline-field,
 .timeline-grade {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
+    color: var(--text-light);      /* Medium gray */
+    font-size: 0.9rem;             /* Slightly smaller */
+    margin-bottom: 0.5rem;         /* Space below */
 }
 
+/* Timeline description (job responsibilities, course details) */
 .timeline-description {
-    margin-top: 1rem;
-    color: var(--text-light);
-    line-height: 1.6;
+    margin-top: 1rem;              /* Space above */
+    color: var(--text-light);      /* Medium gray */
+    line-height: 1.6;              /* Comfortable reading line height */
 }
 
-/* Forms */
+/* ====================================================================
+   FORMS
+   Input fields, textareas, selects, and form layouts
+==================================================================== */
+
+/* Form group container (wraps label and input together) */
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.5rem;         /* Space between form fields */
 }
 
+/* Form labels */
 .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    color: var(--text-dark);
+    display: block;                /* Take full width (force on own line) */
+    margin-bottom: 0.5rem;         /* Space below label */
+    font-weight: 600;              /* Semi-bold */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Form inputs, textareas, and select dropdowns */
 .form-group input,
 .form-group textarea,
 .form-group select {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 1rem;
-    font-family: inherit;
-    transition: border-color 0.3s;
+    width: 100%;                   /* Full width of container */
+    padding: 0.75rem;              /* Internal spacing */
+    border: 1px solid var(--border-color);  /* Light gray border */
+    border-radius: 8px;            /* Rounded corners */
+    font-size: 1rem;               /* Match body text size */
+    font-family: inherit;          /* Use same font as body */
+    transition: border-color 0.3s; /* Smooth border color change */
 }
 
+/* Form input focus state (when user clicks into field) */
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-    outline: none;
-    border-color: var(--primary-color);
+    outline: none;                 /* Remove default browser outline */
+    border-color: var(--primary-color);  /* Blue border when focused */
 }
 
-/* Rating Form */
+/* ====================================================================
+   RATING FORM
+   Specialized form styling for portfolio rating
+==================================================================== */
+
+/* Rating form container (white card on homepage) */
 .rating-form {
-    max-width: 600px;
-    margin: 0 auto;
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-width: 600px;              /* Limit width */
+    margin: 0 auto;                /* Center horizontally */
+    background: white;             /* White background */
+    padding: 2rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow for depth */
 }
 
+/* Star rating container */
 .star-rating {
-    display: flex;
-    gap: 0.5rem;
-    font-size: 2rem;
+    display: flex;                 /* Flexbox layout */
+    gap: 0.5rem;                   /* Space between stars */
+    font-size: 2rem;               /* Large star icons */
 }
 
+/* Individual star icons */
 .star-rating i {
-    color: var(--border-color);
-    cursor: pointer;
-    transition: color 0.2s;
+    color: var(--border-color);    /* Gray by default (unfilled) */
+    cursor: pointer;               /* Show hand cursor (stars are clickable) */
+    transition: color 0.2s;        /* Smooth color change */
 }
 
+/* Active/hovered stars (filled with gold color) */
 .star-rating i.active,
 .star-rating i:hover {
-    color: #fbbf24;
+    color: #fbbf24;                /* Gold/yellow (filled star) */
 }
 
-/* Comments */
+/* ====================================================================
+   COMMENTS
+   Display visitor comments on homepage
+==================================================================== */
+
+/* Comments list container */
 .comments-list {
-    display: grid;
-    gap: 1.5rem;
-    max-width: 800px;
-    margin: 0 auto;
+    display: grid;                 /* Grid layout */
+    gap: 1.5rem;                   /* Space between comment cards */
+    max-width: 800px;              /* Limit width */
+    margin: 0 auto;                /* Center horizontally */
 }
 
+/* Individual comment card */
 .comment-card {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    background: white;             /* White background */
+    padding: 1.5rem;               /* Internal spacing */
+    border-radius: 8px;            /* Rounded corners */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);  /* Very subtle shadow */
 }
 
+/* Comment header (name and date on same line) */
 .comment-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.75rem;
+    display: flex;                 /* Flexbox layout */
+    justify-content: space-between; /* Name on left, date on right */
+    margin-bottom: 0.75rem;        /* Space below header */
 }
 
+/* Comment date */
 .comment-date {
-    color: var(--text-light);
-    font-size: 0.9rem;
+    color: var(--text-light);      /* Medium gray */
+    font-size: 0.9rem;             /* Slightly smaller */
 }
 
+/* Comment message text */
 .comment-message {
-    color: var(--text-dark);
-    line-height: 1.6;
+    color: var(--text-dark);       /* Dark gray */
+    line-height: 1.6;              /* Comfortable reading line height */
 }
 
-/* Contact */
+/* ====================================================================
+   CONTACT PAGE
+   Two-column layout with form and contact information
+==================================================================== */
+
+/* Contact page grid (two equal columns on desktop) */
 .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    display: grid;                 /* Grid layout */
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 3rem;                     /* Space between columns */
 }
 
+/* Contact form and info containers (white cards) */
 .contact-form-container,
 .contact-info-container {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: white;             /* White background */
+    padding: 2rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow for depth */
 }
 
+/* Container headings */
 .contact-form-container h2,
 .contact-info-container h2 {
-    margin-bottom: 1.5rem;
-    color: var(--text-dark);
+    margin-bottom: 1.5rem;         /* Space below heading */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Contact details container */
 .contact-details {
-    display: grid;
-    gap: 1.5rem;
+    display: grid;                 /* Grid layout */
+    gap: 1.5rem;                   /* Space between contact items */
 }
 
+/* Individual contact item (email, phone, etc.) */
 .contact-item {
-    display: flex;
-    gap: 1rem;
+    display: flex;                 /* Flexbox layout */
+    gap: 1rem;                     /* Space between icon and text */
 }
 
+/* Contact icon circle */
 .contact-icon {
-    width: 50px;
-    height: 50px;
-    background-color: var(--bg-light);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary-color);
-    font-size: 1.3rem;
-    flex-shrink: 0;
+    width: 50px;                   /* Fixed width */
+    height: 50px;                  /* Fixed height (creates square, made circle with border-radius) */
+    background-color: var(--bg-light);  /* Light gray background */
+    border-radius: 50%;            /* Make circular */
+    display: flex;                 /* Flexbox for centering */
+    align-items: center;           /* Center vertically */
+    justify-content: center;       /* Center horizontally */
+    color: var(--primary-color);   /* Blue icon */
+    font-size: 1.3rem;             /* Icon size */
+    flex-shrink: 0;                /* Don't shrink when space is tight */
 }
 
+/* Contact text headings */
 .contact-text h3 {
-    margin-bottom: 0.5rem;
-    color: var(--text-dark);
+    margin-bottom: 0.5rem;         /* Space below heading */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Contact text paragraphs and links */
 .contact-text p,
 .contact-text a {
-    color: var(--text-light);
-    text-decoration: none;
+    color: var(--text-light);      /* Medium gray */
+    text-decoration: none;         /* No underline on links */
 }
 
+/* Contact link hover effect */
 .contact-text a:hover {
-    color: var(--primary-color);
+    color: var(--primary-color);   /* Turn blue on hover */
 }
 
-/* Authentication Pages */
+/* ====================================================================
+   AUTHENTICATION PAGES (Login)
+   Centered login form with card styling
+==================================================================== */
+
+/* Authentication section (full height, vertically centered) */
 .auth-section {
-    min-height: calc(100vh - 200px);
-    display: flex;
-    align-items: center;
-    padding: 2rem 0;
+    min-height: calc(100vh - 200px); /* Full viewport height minus header/footer */
+    display: flex;                 /* Flexbox for centering */
+    align-items: center;           /* Center vertically */
+    padding: 2rem 0;               /* Vertical padding */
 }
 
+/* Authentication container (limits width) */
 .auth-container {
-    max-width: 500px;
-    margin: 0 auto;
+    max-width: 500px;              /* Limit form width */
+    margin: 0 auto;                /* Center horizontally */
 }
 
+/* Authentication card (white box with shadow) */
 .auth-card {
-    background: white;
-    padding: 3rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    background: white;             /* White background */
+    padding: 3rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);  /* Shadow for depth */
 }
 
+/* Auth card heading */
 .auth-card h1 {
-    text-align: center;
-    margin-bottom: 0.5rem;
-    color: var(--text-dark);
+    text-align: center;            /* Center heading */
+    margin-bottom: 0.5rem;         /* Space below */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Auth subtitle (text under heading) */
 .auth-subtitle {
-    text-align: center;
-    color: var(--text-light);
-    margin-bottom: 2rem;
+    text-align: center;            /* Center text */
+    color: var(--text-light);      /* Medium gray */
+    margin-bottom: 2rem;           /* Space below */
 }
 
+/* Auth footer (register/login links) */
 .auth-footer {
-    text-align: center;
-    margin-top: 1.5rem;
-    color: var(--text-light);
+    text-align: center;            /* Center text */
+    margin-top: 1.5rem;            /* Space above */
+    color: var(--text-light);      /* Medium gray */
 }
 
+/* Auth footer links */
 .auth-footer a {
-    color: var(--primary-color);
-    text-decoration: none;
-    font-weight: 600;
+    color: var(--primary-color);   /* Blue links */
+    text-decoration: none;         /* No underline */
+    font-weight: 600;              /* Semi-bold */
 }
 
-/* Admin Dashboard */
+/* ====================================================================
+   ADMIN DASHBOARD
+   Tables and controls for managing comments and ratings
+==================================================================== */
+
+/* Admin grid (stacks admin sections vertically) */
 .admin-grid {
-    display: grid;
-    gap: 3rem;
+    display: grid;                 /* Grid layout */
+    gap: 3rem;                     /* Space between sections */
 }
 
+/* Admin section container (white card) */
 .admin-section {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: white;             /* White background */
+    padding: 2rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow for depth */
 }
 
+/* Admin section heading */
 .admin-section h2 {
-    margin-bottom: 1.5rem;
-    color: var(--text-dark);
+    margin-bottom: 1.5rem;         /* Space below heading */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Admin table container (allows horizontal scrolling on mobile) */
 .admin-table-container {
-    overflow-x: auto;
+    overflow-x: auto;              /* Horizontal scroll if table is too wide */
 }
 
+/* Admin data table */
 .admin-table {
-    width: 100%;
-    border-collapse: collapse;
+    width: 100%;                   /* Full width */
+    border-collapse: collapse;     /* Remove spacing between cells */
 }
 
+/* Table header and data cells */
 .admin-table th,
 .admin-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--border-color);
+    padding: 1rem;                 /* Cell padding */
+    text-align: left;              /* Left-align text */
+    border-bottom: 1px solid var(--border-color);  /* Bottom border for rows */
 }
 
+/* Table header cells */
 .admin-table th {
-    background-color: var(--bg-light);
-    font-weight: 600;
-    color: var(--text-dark);
+    background-color: var(--bg-light);  /* Light gray background */
+    font-weight: 600;              /* Semi-bold */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Message cell (limits width and truncates long text) */
 .message-cell {
-    max-width: 300px;
+    max-width: 300px;              /* Limit width */
 }
 
+/* Status badge (pill-shaped label) */
 .status-badge {
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    padding: 0.25rem 0.75rem;      /* Compact padding */
+    border-radius: 20px;           /* Pill shape */
+    font-size: 0.85rem;            /* Smaller text */
+    font-weight: 600;              /* Semi-bold */
 }
 
+/* Approved status badge (green) */
 .status-approved {
-    background-color: #d1fae5;
-    color: var(--success-color);
+    background-color: #d1fae5;     /* Light green background */
+    color: var(--success-color);   /* Dark green text */
 }
 
+/* Pending status badge (orange) */
 .status-pending {
-    background-color: #fed7aa;
-    color: var(--warning-color);
+    background-color: #fed7aa;     /* Light orange background */
+    color: var(--warning-color);   /* Dark orange text */
 }
 
+/* Action buttons container */
 .action-buttons {
-    display: flex;
-    gap: 0.5rem;
+    display: flex;                 /* Flexbox layout */
+    gap: 0.5rem;                   /* Space between buttons */
 }
 
+/* Icon-only button (small square button) */
 .btn-icon {
-    width: 35px;
-    height: 35px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s;
+    width: 35px;                   /* Fixed width */
+    height: 35px;                  /* Fixed height (creates square) */
+    border-radius: 6px;            /* Slightly rounded corners */
+    display: inline-flex;          /* Flexbox for centering icon */
+    align-items: center;           /* Center vertically */
+    justify-content: center;       /* Center horizontally */
+    border: none;                  /* No border */
+    cursor: pointer;               /* Show hand cursor */
+    transition: all 0.3s;          /* Smooth hover effect */
 }
 
+/* Approve button (green) */
 .btn-approve {
-    background-color: var(--success-color);
-    color: white;
+    background-color: var(--success-color);  /* Green background */
+    color: white;                  /* White icon */
 }
 
+/* Delete button (red) */
 .btn-delete {
-    background-color: var(--error-color);
-    color: white;
+    background-color: var(--error-color);  /* Red background */
+    color: white;                  /* White icon */
 }
 
+/* Icon button hover effect */
 .btn-icon:hover {
-    opacity: 0.8;
-    transform: scale(1.1);
+    opacity: 0.8;                  /* Slightly transparent */
+    transform: scale(1.1);         /* Slightly larger */
 }
 
+/* Rating stars display in admin table */
 .rating-stars {
-    display: flex;
-    gap: 0.25rem;
-    color: #fbbf24;
+    display: flex;                 /* Flexbox layout */
+    gap: 0.25rem;                  /* Small space between stars */
+    color: #fbbf24;                /* Gold/yellow stars */
 }
 
-/* Footer */
+/* Empty message (shown when no data exists) */
+.empty-message {
+    text-align: center;            /* Center text */
+    color: var(--text-light);      /* Medium gray */
+    padding: 2rem;                 /* Internal spacing */
+}
+
+/* ====================================================================
+   FOOTER
+   Site footer with links and information
+==================================================================== */
+
+/* Footer container */
 .footer {
-    background-color: var(--text-dark);
-    color: white;
-    padding: 3rem 0 1rem;
+    background-color: var(--text-dark);  /* Dark gray/black background */
+    color: white;                  /* White text */
+    padding: 3rem 0 1rem;          /* Padding (more top, less bottom) */
 }
 
+/* Footer content grid (three columns) */
 .footer-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
+    display: grid;                 /* Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  /* Responsive columns */
+    gap: 2rem;                     /* Space between columns */
+    margin-bottom: 2rem;           /* Space below footer content */
 }
 
+/* Footer section headings */
 .footer-section h3 {
-    margin-bottom: 1rem;
+    margin-bottom: 1rem;           /* Space below heading */
 }
 
+/* Footer unordered lists */
 .footer-section ul {
-    list-style: none;
+    list-style: none;              /* Remove bullet points */
 }
 
+/* Footer list items */
 .footer-section ul li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.5rem;         /* Space between items */
 }
 
+/* Footer links */
 .footer-section a {
-    color: #d1d5db;
-    text-decoration: none;
-    transition: color 0.3s;
+    color: #d1d5db;                /* Light gray text */
+    text-decoration: none;         /* No underline */
+    transition: color 0.3s;        /* Smooth color change */
 }
 
+/* Footer link hover effect */
 .footer-section a:hover {
-    color: white;
+    color: white;                  /* Turn white on hover */
 }
 
+/* Social links container */
 .social-links {
-    display: flex;
-    gap: 1rem;
+    display: flex;                 /* Flexbox layout */
+    gap: 1rem;                     /* Space between icons */
 }
 
+/* Social media icon links */
 .social-links a {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: rgba(255,255,255,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    transition: background-color 0.3s;
+    width: 40px;                   /* Fixed width */
+    height: 40px;                  /* Fixed height (creates circle with border-radius) */
+    border-radius: 50%;            /* Make circular */
+    background-color: rgba(255,255,255,0.1);  /* Semi-transparent white */
+    display: flex;                 /* Flexbox for centering */
+    align-items: center;           /* Center vertically */
+    justify-content: center;       /* Center horizontally */
+    font-size: 1.2rem;             /* Icon size */
+    transition: background-color 0.3s;  /* Smooth background change */
 }
 
+/* Social media icon hover effect */
 .social-links a:hover {
-    background-color: var(--primary-color);
+    background-color: var(--primary-color);  /* Blue background on hover */
 }
 
+/* Footer bottom section (copyright) */
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 1rem;
-    text-align: center;
-    color: #9ca3af;
+    border-top: 1px solid rgba(255,255,255,0.1);  /* Subtle top border */
+    padding-top: 1rem;             /* Space above */
+    text-align: center;            /* Center text */
+    color: #9ca3af;                /* Medium gray text */
 }
 
-/* Responsive Design */
+/* ====================================================================
+   RESPONSIVE DESIGN - MOBILE
+   Media queries for tablet and mobile devices
+   Adjusts layout for screens smaller than 768px
+==================================================================== */
 @media (max-width: 768px) {
+    /* Show mobile menu toggle button */
     .nav-toggle {
-        display: flex;
+        display: flex;             /* Show hamburger icon */
     }
 
+    /* Mobile navigation menu (hidden by default, shown when active) */
     .nav-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: white;
-        flex-direction: column;
-        padding: 1rem;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        display: none;
+        position: absolute;        /* Position relative to navbar */
+        top: 100%;                 /* Below navbar */
+        left: 0;                   /* Left edge */
+        right: 0;                  /* Right edge (full width) */
+        background-color: white;   /* White background */
+        flex-direction: column;    /* Stack links vertically */
+        padding: 1rem;             /* Internal spacing */
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow */
+        display: none;             /* Hidden by default */
     }
 
+    /* Active mobile menu (shown when hamburger is clicked) */
     .nav-menu.active {
-        display: flex;
+        display: flex;             /* Show menu */
     }
 
+    /* Reduce hero title size on mobile */
     .hero-title {
-        font-size: 2rem;
+        font-size: 2rem;           /* Smaller than desktop (was 3rem) */
     }
 
+    /* Reduce hero subtitle size on mobile */
     .hero-subtitle {
-        font-size: 1.2rem;
+        font-size: 1.2rem;         /* Smaller than desktop (was 1.5rem) */
     }
 
+    /* Single column for projects on mobile */
     .projects-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;  /* One column instead of multiple */
     }
 
+    /* Single column for contact page on mobile */
     .contact-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;  /* Stack form and info vertically */
     }
 
+    /* Adjust timeline line position on mobile */
     .timeline::before {
-        left: 10px;
+        left: 10px;                /* Move line closer to left edge */
     }
 
+    /* Reduce timeline item padding on mobile */
     .timeline-item {
-        padding-left: 40px;
+        padding-left: 40px;        /* Less indentation */
     }
 
+    /* Adjust timeline marker position on mobile */
     .timeline-marker {
-        left: 0;
+        left: 0;                   /* Align to left edge */
     }
 
+    /* Stack timeline header on mobile (date below title) */
     .timeline-header {
-        flex-direction: column;
-        gap: 0.5rem;
+        flex-direction: column;    /* Stack vertically */
+        gap: 0.5rem;               /* Space between items */
     }
 }
 
-/* Additional Utility Classes */
+/* ====================================================================
+   UTILITY CLASSES
+   Reusable classes for common patterns
+==================================================================== */
+
+/* Empty state (shown when no data exists) */
 .empty-state {
-    text-align: center;
-    padding: 3rem;
-    color: var(--text-light);
+    text-align: center;            /* Center text */
+    padding: 3rem;                 /* Internal spacing */
+    color: var(--text-light);      /* Medium gray */
 }
 
+/* Empty state icon */
 .empty-state i {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    opacity: 0.5;
+    font-size: 3rem;               /* Large icon */
+    margin-bottom: 1rem;           /* Space below icon */
+    opacity: 0.5;                  /* Semi-transparent */
 }
 
+/* Filter buttons container */
 .filter-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
+    display: flex;                 /* Flexbox layout */
+    justify-content: center;       /* Center buttons */
+    gap: 1rem;                     /* Space between buttons */
+    margin-bottom: 2rem;           /* Space below */
+    flex-wrap: wrap;               /* Wrap to next line on small screens */
 }
 
+/* Individual filter button */
 .filter-btn {
-    padding: 0.5rem 1.5rem;
-    border: 2px solid var(--primary-color);
-    border-radius: 25px;
-    color: var(--primary-color);
-    text-decoration: none;
-    transition: all 0.3s;
+    padding: 0.5rem 1.5rem;        /* Internal spacing */
+    border: 2px solid var(--primary-color);  /* Blue border */
+    border-radius: 25px;           /* Pill shape */
+    color: var(--primary-color);   /* Blue text */
+    text-decoration: none;         /* No underline */
+    transition: all 0.3s;          /* Smooth transition */
 }
 
+/* Filter button hover and active states */
 .filter-btn:hover,
 .filter-btn.active {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--primary-color);  /* Blue background */
+    color: white;                  /* White text */
 }
 
+/* Breadcrumb navigation */
 .breadcrumb {
-    margin-bottom: 1rem;
-    color: rgba(255,255,255,0.8);
+    margin-bottom: 1rem;           /* Space below */
+    color: rgba(255,255,255,0.8);  /* Semi-transparent white */
 }
 
+/* Breadcrumb links */
 .breadcrumb a {
-    color: white;
-    text-decoration: none;
+    color: white;                  /* White links */
+    text-decoration: none;         /* No underline */
 }
 
+/* Breadcrumb separator */
 .breadcrumb span {
-    margin: 0 0.5rem;
+    margin: 0 0.5rem;              /* Space around separator */
 }
 
+/* Badge (small label/tag) */
 .badge {
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    background-color: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;          /* Internal spacing */
+    border-radius: 20px;           /* Pill shape */
+    font-size: 0.9rem;             /* Slightly smaller text */
+    font-weight: 600;              /* Semi-bold */
+    background-color: rgba(255,255,255,0.2);  /* Semi-transparent white */
 }
 
+/* Secondary badge variant */
 .badge-secondary {
-    background-color: rgba(255,255,255,0.15);
+    background-color: rgba(255,255,255,0.15);  /* More transparent */
 }
 
+/* Project badges container */
 .project-badges {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
+    display: flex;                 /* Flexbox layout */
+    gap: 1rem;                     /* Space between badges */
+    margin-top: 1rem;              /* Space above */
 }
 
-/* Additional styles for better presentation */
+/* Skill highlights grid */
 .skill-highlights,
 .certifications-grid,
 .achievements-grid,
 .additional-info {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    display: grid;                 /* Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));  /* Responsive columns */
+    gap: 2rem;                     /* Space between items */
 }
 
+/* Highlight cards */
 .highlight-card,
 .cert-category,
 .achievement-card,
 .info-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    text-align: center;
+    background: white;             /* White background */
+    padding: 2rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow for depth */
+    text-align: center;            /* Center text */
 }
 
+/* Highlight card icons */
 .highlight-card i,
 .achievement-icon i,
 .info-card i {
-    font-size: 3rem;
-    color: var(--primary-color);
-    margin-bottom: 1rem;
+    font-size: 3rem;               /* Large icon */
+    color: var(--primary-color);   /* Blue icon */
+    margin-bottom: 1rem;           /* Space below icon */
 }
 
+/* Certification category (left-aligned text) */
 .cert-category {
-    text-align: left;
+    text-align: left;              /* Override center alignment */
 }
 
+/* Certification category heading */
 .cert-category h3 {
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    margin-bottom: 1rem;           /* Space below */
+    display: flex;                 /* Flexbox for icon */
+    align-items: center;           /* Vertically center */
+    gap: 0.5rem;                   /* Space between icon and text */
 }
 
+/* Certification list */
 .cert-category ul {
-    list-style: none;
+    list-style: none;              /* Remove bullet points */
 }
 
+/* Certification list items */
 .cert-category li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--border-color);
+    padding: 0.5rem 0;             /* Vertical padding */
+    border-bottom: 1px solid var(--border-color);  /* Bottom border */
 }
 
+/* Last certification item (no border) */
 .cert-category li:last-child {
-    border-bottom: none;
+    border-bottom: none;           /* Remove border from last item */
 }
 
+/* Availability card */
 .availability-card {
-    background-color: var(--bg-light);
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-top: 2rem;
+    background-color: var(--bg-light);  /* Light gray background */
+    padding: 1.5rem;               /* Internal spacing */
+    border-radius: 8px;            /* Rounded corners */
+    margin-top: 2rem;              /* Space above */
 }
 
+/* Availability list */
 .availability-card ul {
-    list-style: none;
-    margin-top: 1rem;
+    list-style: none;              /* Remove bullet points */
+    margin-top: 1rem;              /* Space above */
 }
 
+/* Availability list items */
 .availability-card li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    display: flex;                 /* Flexbox layout */
+    align-items: center;           /* Vertically center */
+    gap: 0.5rem;                   /* Space between icon and text */
+    margin-bottom: 0.5rem;         /* Space between items */
 }
 
+/* Availability checkmark icons */
 .availability-card i {
-    color: var(--success-color);
+    color: var(--success-color);   /* Green checkmarks */
 }
 
+/* Social connect cards */
 .social-connect {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    max-width: 800px;
-    margin: 0 auto;
+    display: grid;                 /* Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  /* Responsive columns */
+    gap: 2rem;                     /* Space between cards */
+    max-width: 800px;              /* Limit width */
+    margin: 0 auto;                /* Center horizontally */
 }
 
+/* Social media card */
 .social-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    text-align: center;
-    text-decoration: none;
-    color: var(--text-dark);
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;             /* White background */
+    padding: 2rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    text-align: center;            /* Center text */
+    text-decoration: none;         /* No underline */
+    color: var(--text-dark);       /* Dark gray text */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow */
+    transition: transform 0.3s, box-shadow 0.3s;  /* Smooth hover */
 }
 
+/* Social card hover effect */
 .social-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    transform: translateY(-5px);   /* Lift up */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);  /* Deeper shadow */
 }
 
+/* Social card icons */
 .social-card i {
-    font-size: 3rem;
-    color: var(--primary-color);
-    margin-bottom: 1rem;
+    font-size: 3rem;               /* Large icon */
+    color: var(--primary-color);   /* Blue icon */
+    margin-bottom: 1rem;           /* Space below */
 }
 
+/* Call-to-action buttons container */
 .cta-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 2rem;
+    display: flex;                 /* Flexbox layout */
+    gap: 1rem;                     /* Space between buttons */
+    justify-content: center;       /* Center buttons */
+    flex-wrap: wrap;               /* Wrap on small screens */
+    margin-top: 2rem;              /* Space above */
 }
 
+/* Development content grid */
 .development-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 3rem;
+    display: grid;                 /* Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));  /* Responsive columns */
+    gap: 3rem;                     /* Space between sections */
 }
 
+/* Development section */
 .dev-section {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: white;             /* White background */
+    padding: 2rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow */
 }
 
+/* Development section heading */
 .dev-section h3 {
-    color: var(--primary-color);
-    margin-bottom: 1rem;
+    color: var(--primary-color);   /* Blue heading */
+    margin-bottom: 1rem;           /* Space below */
 }
 
+/* Development section list */
 .dev-section ul {
-    list-style-position: inside;
+    list-style-position: inside;   /* Bullets inside container */
 }
 
+/* Development section list items */
 .dev-section li {
-    margin-bottom: 0.75rem;
-    color: var(--text-light);
+    margin-bottom: 0.75rem;        /* Space between items */
+    color: var(--text-light);      /* Medium gray text */
 }
 
+/* About page content */
 .about-content {
-    max-width: 900px;
-    margin: 0 auto;
+    max-width: 900px;              /* Limit width */
+    margin: 0 auto;                /* Center horizontally */
 }
 
+/* About introduction section */
 .about-intro {
-    margin-bottom: 3rem;
+    margin-bottom: 3rem;           /* Space below */
 }
 
+/* About intro heading */
 .about-intro h2 {
-    color: var(--text-dark);
-    margin-bottom: 1rem;
+    color: var(--text-dark);       /* Dark gray */
+    margin-bottom: 1rem;           /* Space below */
 }
 
+/* About intro paragraphs */
 .about-intro p {
-    color: var(--text-light);
-    line-height: 1.8;
-    margin-bottom: 1rem;
+    color: var(--text-light);      /* Medium gray */
+    line-height: 1.8;              /* Comfortable reading */
+    margin-bottom: 1rem;           /* Space below */
 }
 
+/* About details grid */
 .about-details {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
+    display: grid;                 /* Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  /* Responsive columns */
+    gap: 2rem;                     /* Space between cards */
+    margin-bottom: 2rem;           /* Space below */
 }
 
+/* Detail card */
 .detail-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    text-align: center;
+    background: white;             /* White background */
+    padding: 2rem;                 /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow */
+    text-align: center;            /* Center text */
 }
 
+/* Detail card icons */
 .detail-card i {
-    font-size: 2.5rem;
-    color: var(--primary-color);
-    margin-bottom: 1rem;
+    font-size: 2.5rem;             /* Large icon */
+    color: var(--primary-color);   /* Blue icon */
+    margin-bottom: 1rem;           /* Space below */
 }
 
+/* Detail card heading */
 .detail-card h3 {
-    margin-bottom: 0.5rem;
-    color: var(--text-dark);
+    margin-bottom: 0.5rem;         /* Space below */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Detail card paragraphs */
 .detail-card p {
-    color: var(--text-light);
-    font-size: 0.95rem;
+    color: var(--text-light);      /* Medium gray */
+    font-size: 0.95rem;            /* Slightly smaller */
 }
 
+/* Project detail grid */
 .project-detail {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 3rem;
-    margin-bottom: 2rem;
+    display: grid;                 /* Grid layout */
+    grid-template-columns: 2fr 1fr; /* Main content larger than sidebar */
+    gap: 3rem;                     /* Space between columns */
+    margin-bottom: 2rem;           /* Space below */
 }
 
+/* Project info headings */
 .project-info h2 {
-    color: var(--text-dark);
-    margin-bottom: 1rem;
+    color: var(--text-dark);       /* Dark gray */
+    margin-bottom: 1rem;           /* Space below */
 }
 
+/* Project info subheadings */
 .project-info h3 {
-    color: var(--text-dark);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+    color: var(--text-dark);       /* Dark gray */
+    margin-top: 2rem;              /* Space above */
+    margin-bottom: 1rem;           /* Space below */
 }
 
+/* Project full description */
 .project-full-description {
-    color: var(--text-light);
-    line-height: 1.8;
+    color: var(--text-light);      /* Medium gray */
+    line-height: 1.8;              /* Comfortable reading */
 }
 
+/* Tech tags container */
 .tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    display: flex;                 /* Flexbox layout */
+    flex-wrap: wrap;               /* Wrap to next line */
+    gap: 0.75rem;                  /* Space between tags */
 }
 
+/* Individual tech tag */
 .tech-tag {
-    background-color: var(--bg-light);
-    color: var(--primary-color);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
+    background-color: var(--bg-light);  /* Light gray background */
+    color: var(--primary-color);   /* Blue text */
+    padding: 0.5rem 1rem;          /* Internal spacing */
+    border-radius: 20px;           /* Pill shape */
+    font-size: 0.9rem;             /* Slightly smaller */
 }
 
+/* Simple timeline (for project detail page) */
 .timeline-simple {
-    background: var(--bg-light);
-    padding: 1.5rem;
-    border-radius: 8px;
+    background: var(--bg-light);   /* Light gray background */
+    padding: 1.5rem;               /* Internal spacing */
+    border-radius: 8px;            /* Rounded corners */
 }
 
+/* Timeline point */
 .timeline-point {
-    padding: 0.5rem 0;
+    padding: 0.5rem 0;             /* Vertical padding */
 }
 
+/* Sidebar card */
 .sidebar-card {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    margin-bottom: 2rem;
+    background: white;             /* White background */
+    padding: 1.5rem;               /* Internal spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* Shadow */
+    margin-bottom: 2rem;           /* Space below */
 }
 
+/* Sidebar card heading */
 .sidebar-card h3 {
-    margin-bottom: 1rem;
-    color: var(--text-dark);
+    margin-bottom: 1rem;           /* Space below */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Fact list (in sidebar) */
 .fact-list {
-    list-style: none;
+    list-style: none;              /* Remove bullets */
 }
 
+/* Fact list items */
 .fact-list li {
-    display: flex;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border-color);
+    display: flex;                 /* Flexbox layout */
+    gap: 1rem;                     /* Space between icon and text */
+    padding: 1rem 0;               /* Vertical padding */
+    border-bottom: 1px solid var(--border-color);  /* Bottom border */
 }
 
+/* Last fact list item */
 .fact-list li:last-child {
-    border-bottom: none;
+    border-bottom: none;           /* No border on last item */
 }
 
+/* Fact list icons */
 .fact-list i {
-    color: var(--primary-color);
-    font-size: 1.2rem;
+    color: var(--primary-color);   /* Blue icon */
+    font-size: 1.2rem;             /* Icon size */
 }
 
+/* Fact list content */
 .fact-list div {
-    flex: 1;
+    flex: 1;                       /* Take available space */
 }
 
+/* Fact list labels */
 .fact-list strong {
-    display: block;
-    margin-bottom: 0.25rem;
-    color: var(--text-dark);
+    display: block;                /* On own line */
+    margin-bottom: 0.25rem;        /* Space below */
+    color: var(--text-dark);       /* Dark gray */
 }
 
+/* Fact list values */
 .fact-list span {
-    color: var(--text-light);
+    color: var(--text-light);      /* Medium gray */
 }
 
+/* Related skills container */
 .related-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    display: flex;                 /* Flexbox layout */
+    flex-wrap: wrap;               /* Wrap to next line */
+    gap: 0.5rem;                   /* Space between pills */
 }
 
+/* Skill pill */
 .skill-pill {
-    background-color: var(--bg-light);
-    color: var(--text-dark);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
+    background-color: var(--bg-light);  /* Light gray background */
+    color: var(--text-dark);       /* Dark gray text */
+    padding: 0.5rem 1rem;          /* Internal spacing */
+    border-radius: 20px;           /* Pill shape */
+    font-size: 0.85rem;            /* Smaller text */
 }
 
+/* Project actions (buttons at bottom of project detail) */
 .project-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: flex;                 /* Flexbox layout */
+    gap: 1rem;                     /* Space between buttons */
+    justify-content: center;       /* Center buttons */
+    flex-wrap: wrap;               /* Wrap on small screens */
 }
 
+/* Responsive adjustments for project detail and development content */
 @media (max-width: 992px) {
+    /* Single column for project detail on tablets */
     .project-detail {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;  /* Stack main content and sidebar */
     }
     
+    /* Single column for development content on tablets */
     .development-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;  /* Stack sections vertically */
     }
 }
 
-.user-badge {
-    background-color: #dbeafe;
-    color: #1e40af;
-    padding: 0.25rem 0.75rem;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.guest-badge {
-    background-color: #f3f4f6;
-    color: #6b7280;
-    padding: 0.25rem 0.75rem;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
+/* ====================================================================
+   END OF STYLESHEET
+   All styles for the portfolio website are defined above
+==================================================================== */

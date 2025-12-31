@@ -1,8 +1,20 @@
+<!--
+    Contact Page Template
+    Two-column layout: contact form on left, contact info on right
+    Form submits messages to database for admin review
+    Extends base.html for navigation and footer
+-->
 {% extends "base.html" %}
 
+<!-- Custom page title -->
 {% block title %}Contact - Shreyas Jaiswal{% endblock %}
 
 {% block content %}
+
+<!-- ============================================================
+     PAGE HEADER
+     Gradient background banner with page title
+============================================================ -->
 <section class="page-header">
     <div class="container">
         <h1>Get in Touch</h1>
@@ -10,37 +22,69 @@
     </div>
 </section>
 
+<!-- ============================================================
+     CONTACT FORM AND INFO SECTION
+     Two-column layout on desktop, stacks on mobile
+============================================================ -->
 <section class="section">
     <div class="container">
+        
+        <!-- Grid: 2 equal columns (1fr 1fr) -->
         <div class="contact-grid">
+            
+            <!-- ====================================================
+                 LEFT COLUMN - CONTACT FORM
+                 Allows visitors to send messages
+                 All fields required, validated client and server-side
+            ==================================================== -->
             <div class="contact-form-container">
-    <h2>Send a Message</h2>
-    <form method="POST" action="{{ url_for('contact') }}" class="contact-form">
-        <div class="form-group">
-            <label for="name">Name *</label>
-            <input type="text" id="name" name="name" required>
-        </div>
-        <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" required>
-        </div>
-        <div class="form-group">
-            <label for="message">Message *</label>
-            <textarea id="message" name="message" rows="6" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">
-            <i class="fas fa-paper-plane"></i> Send Message
-        </button>
-    </form>
-</div>
+                <h2>Send a Message</h2>
+                
+                <!-- Form submits to contact() route via POST -->
+                <form method="POST" action="{{ url_for('contact') }}" class="contact-form">
+                    
+                    <!-- Name input (required) -->
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <!-- Email input (required, validates email format) -->
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <!-- Message textarea (required) -->
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+                    
+                    <!-- Submit button with icon -->
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
 
+            <!-- ====================================================
+                 RIGHT COLUMN - CONTACT INFORMATION
+                 Displays various ways to contact
+            ==================================================== -->
             <div class="contact-info-container">
                 <h2>Contact Information</h2>
+                
+                <!-- Container for contact items -->
                 <div class="contact-details">
+                    
+                    <!-- Email contact item -->
                     <div class="contact-item">
+                        <!-- Icon in circular background -->
                         <div class="contact-icon">
                             <i class="fas fa-envelope"></i>
                         </div>
+                        <!-- Contact details -->
                         <div class="contact-text">
                             <h3>Email</h3>
                             <p><a href="mailto:jaiswals4@cardiff.ac.uk">jaiswals4@cardiff.ac.uk</a></p>
@@ -48,6 +92,7 @@
                         </div>
                     </div>
 
+                    <!-- Phone contact item -->
                     <div class="contact-item">
                         <div class="contact-icon">
                             <i class="fas fa-phone"></i>
@@ -59,6 +104,7 @@
                         </div>
                     </div>
 
+                    <!-- Location contact item -->
                     <div class="contact-item">
                         <div class="contact-icon">
                             <i class="fas fa-map-marker-alt"></i>
@@ -70,6 +116,7 @@
                         </div>
                     </div>
 
+                    <!-- LinkedIn contact item -->
                     <div class="contact-item">
                         <div class="contact-icon">
                             <i class="fab fa-linkedin"></i>
@@ -81,6 +128,7 @@
                     </div>
                 </div>
 
+                <!-- Availability card - shows what opportunities interested in -->
                 <div class="availability-card">
                     <h3>Availability</h3>
                     <p>I'm currently open to:</p>
@@ -96,15 +144,25 @@
     </div>
 </section>
 
+<!-- ============================================================
+     SOCIAL MEDIA SECTION
+     Large clickable cards for social connections
+============================================================ -->
 <section class="section bg-light">
     <div class="container">
         <h2 class="section-title">Connect on Social Media</h2>
+        
+        <!-- Grid of social cards (responsive) -->
         <div class="social-connect">
+            
+            <!-- LinkedIn card -->
             <a href="https://linkedin.com/in/shreyas-jaiswal" target="_blank" class="social-card">
                 <i class="fab fa-linkedin"></i>
                 <h3>LinkedIn</h3>
                 <p>Connect professionally</p>
             </a>
+            
+            <!-- Email card -->
             <a href="mailto:jaiswals4@cardiff.ac.uk" class="social-card">
                 <i class="fas fa-envelope"></i>
                 <h3>Email</h3>
@@ -113,4 +171,5 @@
         </div>
     </div>
 </section>
+
 {% endblock %}
