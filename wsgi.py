@@ -1,10 +1,9 @@
-"""
-WSGI entry point for OpenShift deployment
-"""
-from app import app, init_db
+import sys
+import logging
+logging.basicConfig(stream=sys.stderr)
+sys.path.insert(0, "/root/customer-account-automation/")
 
-# Initialize database when app starts
-init_db()
+from app import app as application
 
 if __name__ == "__main__":
-    app.run()
+    app = application
