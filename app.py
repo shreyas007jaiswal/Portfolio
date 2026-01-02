@@ -559,4 +559,4 @@ if __name__ == '__main__':
     
     # Run Flask development server
     # debug=True enables auto-reload and detailed error pages
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=8080, debug=False)
