@@ -5,15 +5,15 @@
 - **Student Number:** 22053944
 
 ## OpenShift Deployment URL
-[OpenShift URL](https://c22053944-cmt120-cw2-c22053944-cmt1 20-cw2.apps.containers.cs.cf.ac.uk)
+[OpenShift URL](https://c22053944-cmt120-cw2-c22053944-cmt120-cw2.apps.containers.cs.cf.ac.uk)
 
-If not deployed on OpenShift, runs on: http://127.0.0.1:5000
+If not deployed on OpenShift, runs on: http://127.0.0.1:8080
 
 
 ## Admin Login
 
 To access the admin dashboard:
-- **URL:** http://127.0.0.1:5000/login
+- **URL:** http://127.0.0.1:8080/login
 - **Username:** admin
 - **Password:** admin123
 
