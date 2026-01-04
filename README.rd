@@ -26,7 +26,9 @@ To access the admin dashboard:
 I primarily used w3schools and geekfsforgeeksto learn how to code all aspects of this project.
 I used two github projects made by other people as reference from which I used the css stylesheets as a template. 
 Besides this, I also used geekfsforgeeks to learn how to use the different flask libraries,especially the GET and POST methods. 
+I used Gemini to help me with the comments on the code.
 I have attached links to all the resources i have used in this project.
+
 
 -GeeksforGeeks (2019). Python | Build a REST API using Flask. [online] GeeksforGeeks. Available at: https://www.geeksforgeeks.org/python/python-build-a-rest-api-using-flask/.
 -GeeksforGeeks (2022). Single Page Portfolio using Flask. [online] GeeksforGeeks. Available at: https://www.geeksforgeeks.org/python/single-page-portfolio-using-flask/ [Accessed 2 Jan. 2026].
