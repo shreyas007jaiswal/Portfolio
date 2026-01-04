@@ -438,8 +438,8 @@ def init_db():
                     'title': 'NBA Trade Analysis: Luka Dončić Trade Study',
                     'description': 'Fetched and structured player performance data using NBA API integrated with Python & SQL. Used Pandas, NumPy, and Matplotlib to analyse trade impact and visualize performance shifts. Authored a comprehensive report on short- and long-term implications of the trade.',
                     'tech_stack': 'Python, NBA API, SQL, Pandas, NumPy, Matplotlib',
-                    'start_date': '2023',
-                    'end_date': '2023',
+                    'start_date': 'Jan 2025',
+                    'end_date': 'July 2025',
                     'category': 'Data Analysis'
                 },
                 {
@@ -488,9 +488,9 @@ def init_db():
                 {
                     'title': 'Cybersecurity Intern',
                     'company': 'Digital Quotient (via ISAC)',
-                    'description': 'Gaining practical skills in penetration testing, vulnerability assessment, and ethical hacking',
+                    'description': 'Gained practical skills in penetration testing and vulnerability assessment',
                     'start_date': 'Jan 2025',
-                    'end_date': 'Present',
+                    'end_date': 'July 2025',
                     'location': 'Remote'
                 },
                 {
